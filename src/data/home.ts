@@ -51,17 +51,6 @@ export const heroItems: HeroItem[] = heroGroups.flatMap((group) => group.items);
 /** Total number of operating companies shown in the hero. */
 export const heroCompanyCount = heroItems.length;
 
-export type Feature = {
-  label: string;
-  value: string;
-  icon: "people" | "growth";
-};
-
-export const features: Feature[] = [
-  { label: "Employed", value: "300+", icon: "people" },
-  { label: "Industries", value: "4 Sectors", icon: "growth" },
-];
-
 export const founderSpotlight = {
   name: "Dr. Vijaya Gajananda Vaidya",
   paragraphs: [

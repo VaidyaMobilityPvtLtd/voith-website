@@ -1,32 +1,56 @@
 import Link from "next/link";
 import {
-  features,
+  getAllSectorMarquee,
   getYearsSinceFounding,
   heroGroups,
   routes,
-  type Feature,
+  type SectorMarqueeItem,
 } from "@/data/content";
 
-const stroke = "#6B6968";
+const marqueeItems = getAllSectorMarquee();
 
-function FeatureIcon({ icon }: { icon: Feature["icon"] }) {
-  if (icon === "people") {
-    return (
-      <svg className="feat-icon" viewBox="0 0 36 36" fill="none" stroke={stroke} strokeWidth="1.5">
-        <circle cx="18" cy="12" r="6" />
-        <circle cx="8" cy="14" r="4.5" />
-        <circle cx="28" cy="14" r="4.5" />
-        <path d="M2 30c0-5 3-8 6-8M34 30c0-5-3-8-6-8M10 30c0-5.5 3.5-9 8-9s8 3.5 8 9" />
-      </svg>
-    );
-  }
+function MarqueeLane({
+  items,
+  hidden = false,
+}: {
+  items: SectorMarqueeItem[];
+  hidden?: boolean;
+}) {
   return (
-    <svg className="feat-icon" viewBox="0 0 36 36" fill="none" stroke={stroke} strokeWidth="1.5">
-      <rect x="3" y="20" width="10" height="13" rx="1" />
-      <rect x="16" y="12" width="4" height="21" rx="1" />
-      <rect x="23" y="6" width="10" height="27" rx="1" />
-      <path d="M4 14l7-8 9 5 10-11" />
-    </svg>
+    <div className="hero-marquee-group" aria-hidden={hidden || undefined}>
+      {items.map((item) => {
+        const body = (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={item.logo} alt="" loading="eager" />
+        );
+
+        return item.external ? (
+          <a
+            key={item.key}
+            href={item.href}
+            className="hero-marquee-chip"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={hidden ? undefined : item.name}
+            title={item.name}
+            tabIndex={hidden ? -1 : undefined}
+          >
+            {body}
+          </a>
+        ) : (
+          <Link
+            key={item.key}
+            href={item.href}
+            className="hero-marquee-chip"
+            aria-label={hidden ? undefined : item.name}
+            title={item.name}
+            tabIndex={hidden ? -1 : undefined}
+          >
+            {body}
+          </Link>
+        );
+      })}
+    </div>
   );
 }
 
@@ -95,17 +119,18 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="features-stats">
-        {features.map((f) => (
-          <div className="feat" key={f.label}>
-            <FeatureIcon icon={f.icon} />
-            <div>
-              <div className="feat-n">{f.label}</div>
-              <div className="feat-v">{f.value}</div>
+      {marqueeItems.length > 0 ? (
+        <div className="hero-marquee" role="region" aria-label="VOITH group brands">
+          <div className="hero-marquee-viewport">
+            <div className="hero-marquee-track">
+              <MarqueeLane items={marqueeItems} />
+              <MarqueeLane items={marqueeItems} hidden />
+              <MarqueeLane items={marqueeItems} hidden />
+              <MarqueeLane items={marqueeItems} hidden />
             </div>
           </div>
-        ))}
-      </div>
+        </div>
+      ) : null}
     </section>
   );
 }

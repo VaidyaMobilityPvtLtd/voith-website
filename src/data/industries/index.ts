@@ -152,3 +152,13 @@ export function getSectorMarquee(slug: SectorSlug): SectorMarqueeItem[] {
     })
     .filter((item): item is SectorMarqueeItem => item !== null);
 }
+
+/** Every logo-bearing brand across all sectors, in sector and company order. */
+export function getAllSectorMarquee(): SectorMarqueeItem[] {
+  return sectorOrder.flatMap((slug) =>
+    getSectorMarquee(slug).map((item) => ({
+      ...item,
+      key: `${slug}/${item.key}`,
+    })),
+  );
+}

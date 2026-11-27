@@ -785,42 +785,110 @@ main {
 .hr-contact-text strong { display: block; font-size: 14px; font-weight: 700; color: #fff; }
 .hr-contact-text span { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
 
-/* ── FEATURES STRIP ── */
+/* ── HERO BRAND LOGO MARQUEE ── */
 #features {
   border-bottom: 1px solid var(--border);
 }
-.features-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
+.hero-marquee {
+  --logo-h: 50px;
+  --logo-w: 124px;
+  --marquee-gap: clamp(44px, 5vw, 84px);
+  min-width: 0;
+  width: 100%;
+  background: var(--white);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 16px 0;
 }
-.feat {
-  background: var(--white);
-  padding: 22px 32px;
+.hero-marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 56px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 56px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+}
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hero-marquee-scroll 30s linear infinite;
+}
+.hero-marquee:hover .hero-marquee-track,
+.hero-marquee:focus-within .hero-marquee-track {
+  animation-play-state: paused;
+}
+.hero-marquee-group {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-shrink: 0;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
 }
-.feat-icon { width: 36px; height: 36px; flex-shrink: 0; }
-.feat-n {
-  font-family: var(--fd);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 2px;
+.hero-marquee-chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--logo-h);
+  filter: grayscale(1);
+  opacity: 0.72;
+  transition: filter 0.24s ease, opacity 0.24s ease, transform 0.24s ease;
 }
-.feat-v {
-  font-family: var(--fd);
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-  line-height: 1;
+.hero-marquee-chip:hover {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.hero-marquee-chip:focus-visible {
+  filter: none;
+  opacity: 1;
+  outline: 2px solid var(--red);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.hero-marquee-chip img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: var(--logo-w);
+  max-height: var(--logo-h);
+  object-fit: contain;
+}
+@keyframes hero-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-viewport {
+    overflow-x: auto;
+    padding: 0 var(--gutter);
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .hero-marquee-track {
+    animation: none;
+  }
+  .hero-marquee-group {
+    padding-right: 0;
+  }
+  .hero-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* Founder profile — full-width split (matches design mockup) */
@@ -6736,7 +6804,12 @@ a:hover > .card-media--logo img,
   .ms-article-body { padding: 48px var(--gutter) 40px; }
   .ms-prose { font-size: 16px; }
   .ms-article-foot { padding-bottom: 56px; }
-  .features-stats { grid-template-columns: 1fr; }
+  .hero-marquee {
+    --logo-h: 42px;
+    --logo-w: 108px;
+    --marquee-gap: clamp(32px, 6vw, 52px);
+    padding: 14px 0;
+  }
   .features-founder {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -7195,7 +7268,27 @@ a:hover > .card-media--logo img,
   .hl h1 { font-size: clamp(26px, 8vw, 32px); }
   .biz-title { font-size: clamp(28px, 9vw, 36px); }
 
-  .features-stats { grid-template-columns: 1fr; }
+  .hero-marquee {
+    --logo-h: 36px;
+    --logo-w: 94px;
+    padding: 12px 0;
+  }
+  .hero-marquee-viewport {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 24px,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 24px,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+  }
   .phi-values-list { grid-template-columns: 1fr; }
   .phi-value,
   .phi-value:nth-child(2n),
