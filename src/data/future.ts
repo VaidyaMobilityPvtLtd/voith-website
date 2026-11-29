@@ -39,7 +39,7 @@ export const futureItems: FutureItem[] = [
   },
   {
     pill: "Mobility, Coming Soon",
-    title: "Firirii",
+    title: "NaviloShare",
     description:
       "Nepal's first peer-to-peer vehicle rental platform, connecting vehicle owners with travellers and renters, turning idle vehicles into income and making everyday mobility accessible across the country.",
     image: "/brands/firirii-hero.png",

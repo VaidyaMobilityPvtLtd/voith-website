@@ -110,17 +110,21 @@ export default function Hero() {
               ))}
             </div>
           </div>
-          <div className="hr-contact">
+          <Link href={routes.contact} className="hr-contact">
             <div className="hr-contact-icon">✉</div>
             <div className="hr-contact-text">
               <strong>Contact VOITH</strong>
               <span>Explore partnership &amp; investment</span>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
       {marqueeItems.length > 0 ? (
-        <div className="hero-marquee" role="region" aria-label="VOITH group brands">
+        <div className="hero-marquee" role="region" aria-label="Featured VOITH brands">
+          <div className="hero-marquee-label">
+            <span className="hero-marquee-label-dot" aria-hidden="true" />
+            <span>Featured In</span>
+          </div>
           <div className="hero-marquee-viewport">
             <div className="hero-marquee-track">
               <MarqueeLane items={marqueeItems} />

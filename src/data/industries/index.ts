@@ -156,9 +156,23 @@ export function getSectorMarquee(slug: SectorSlug): SectorMarqueeItem[] {
 /** Every logo-bearing brand across all sectors, in sector and company order. */
 export function getAllSectorMarquee(): SectorMarqueeItem[] {
   return sectorOrder.flatMap((slug) =>
-    getSectorMarquee(slug).map((item) => ({
-      ...item,
-      key: `${slug}/${item.key}`,
-    })),
+    sectorPages[slug].brands.flatMap((company) => {
+      const companyHref = `${routes.industries}/${slug}/${company.slug}`;
+      const selfItem = toMarqueeItem(
+        company,
+        `${slug}/${company.slug}`,
+        companyHref,
+      );
+      const childItems = (company.children ?? [])
+        .map((child) =>
+          toMarqueeItem(
+            child,
+            `${slug}/${company.slug}/${child.slug}`,
+            `${companyHref}/${child.slug}`,
+          ),
+        )
+        .filter((item): item is SectorMarqueeItem => item !== null);
+      return [...(selfItem ? [selfItem] : []), ...childItems];
+    }),
   );
 }

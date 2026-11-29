@@ -145,7 +145,6 @@ export const constructionSector: SectorPage = {
       name: "Construction & Heavy Equipment and Earth Movers",
       role: "XCMG · Sole distributor · Est. 2018",
       image: "/brands/uheem.png",
-      website: "https://uheem.com.np",
       description:
         "VOITH's heavy-equipment company, Construction & Heavy Equipment and Earth Movers Pvt. Ltd. (UHEEM), and the sole authorised distributor of XCMG construction machinery in Nepal, supporting infrastructure projects nationwide with sales, service, and genuine parts.",
       detail: {
@@ -205,6 +204,7 @@ export const constructionSector: SectorPage = {
           role: "Construction & industrial machinery, China",
           image: "/brands/xcmg.png",
           logo: "/brands/xcmg_logo.png",
+          website: "https://uheem.com.np",
           description:
             "One of the world's leading construction-equipment manufacturers, distributed exclusively in Nepal by UHEEM.",
           detail: {

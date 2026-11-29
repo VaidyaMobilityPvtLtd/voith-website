@@ -116,6 +116,7 @@ export const diversifiedSector: SectorPage = {
       name: "Pitstop",
       role: "Boutique automotive workshop · Est. 2021",
       image: "/brands/pitstop-hero.png",
+      logo: "/brands/pitstop_logo.png",
       description:
         "A boutique automotive workshop in Kathmandu offering premium, all-in-one vehicle services, dealership-grade care for any Nepali vehicle owner, from detailing and PPF to restoration and modification.",
       detail: {

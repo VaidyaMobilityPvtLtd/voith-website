@@ -422,6 +422,7 @@ export const mobilitySector: SectorPage = {
       name: "Vaidya Energy",
       role: "Ather Energy · EV division · Est. 2023",
       image: "/brands/vaidya-energy.png",
+      logo: "/brands/vaiyda_energy_logo.png",
       description:
         "VOITH's EV and mobility division, driving Nepal's electric transition, home to Ather Energy, Nepal's leading electric scooter brand, and a growing Ather Grid fast-charging network.",
       detail: {
