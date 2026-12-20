@@ -1,110 +1,112 @@
-// Home page content: hero, features, founder spotlight, businesses, testimonials
-// Part of the VOITH site content. Edit freely, re-exported via data/content.ts.
+// Home page content: section order + every section's text, images and lists
+// Part of the VOITH site content (CMS fallback). Edit freely; assembled into
+// the content bundle by src/lib/cms-fallback.ts.
+//
+// Relative imports only, no React/Next: the CMS API's seed script imports
+// these files through tsx.
 
-import { routes } from "./shared";
-import { sectorOrder, sectorPages } from "./industries";
-import type { SectorSlug } from "./industries/types";
+import { routes } from "../lib/routes";
+import {
+  HOME_SECTION_KEYS,
+  type BrandStatementSection,
+  type Business,
+  type BusinessesSection,
+  type FounderSection,
+  type FutureSection,
+  type GlobalSection,
+  type HeroSection,
+  type HistorySection,
+  type HomeSectionToggle,
+  type MilestonesSection,
+  type PhilosophySection,
+  type Testimonial,
+  type TestimonialsSection,
+} from "../lib/cms-types";
 
-export type HeroItem = {
-  title: string;
-  sub: string;
-  href: string;
-  /** Optional badge, e.g. "Coming Soon", mirrors the company's `status`. */
-  status?: string;
+/** Default landing page order: every section, enabled. */
+export const homeSections: HomeSectionToggle[] = HOME_SECTION_KEYS.map(
+  (key) => ({ key, enabled: true }),
+);
+
+export const heroSection: HeroSection = {
+  eyebrow: "Nepal's Leading Business Group",
+  titleAccent: "VOITH",
+  title: "Builds Nepal's Industries Across Four Sectors",
+  badgeLabel: "Founded 1964",
+  lead: "From Toyota to Ather Energy to cement production, VOITH has been pioneering Nepal's industrial and economic growth for over six decades.",
+  ctaLabel: "Explore Our Group",
+  ctaHref: routes.industries,
+  statLabel: "Years pioneering Nepal's economy\nacross four industries",
+  panelHeading: "Our Companies",
+  contactTitle: "Contact VOITH",
+  contactSub: "Explore partnership & investment",
+  contactHref: routes.contact,
+  marqueeLabel: "Featured In",
 };
 
-/** One sector's operating companies, as rendered in the hero panel list. */
-export type HeroGroup = {
-  slug: SectorSlug;
-  label: string;
-  items: HeroItem[];
+export const brandStatementSection: BrandStatementSection = {
+  logo: "/voithlogo.png",
+  logoAlt: "VOITH emblem",
+  accent: "We",
+  body: "believe remarkable futures are created when people, ideas, and industries move forward together. Through collaboration and shared purpose, we empower our group of companies to achieve sustainable growth and national impact.",
 };
 
-/**
- * Compact hero titles for companies whose registered name is too long for a
- * panel row. Keyed by company slug; every other company uses its `name`.
- */
-const heroTitleOverrides: Record<string, string> = {
-  uheem: "UHEEM",
-  "philippines-consulate": "Philippines Consulate General",
-};
-
-/**
- * Every operating company across the four sectors, grouped by sector and
- * linked to its own page. Derived from `sectorPages` so the hero list stays
- * in step whenever a company is added, renamed, or moved.
- */
-export const heroGroups: HeroGroup[] = sectorOrder.map((slug) => ({
-  slug,
-  label: sectorPages[slug].label,
-  items: sectorPages[slug].brands.map((company) => ({
-    title: heroTitleOverrides[company.slug] ?? company.name,
-    sub: company.role,
-    href: `${routes.industries}/${slug}/${company.slug}`,
-    status: company.status ?? (company.comingSoon ? "Coming Soon" : undefined),
-  })),
-}));
-
-/** The same companies as a flat list, in sector order. */
-export const heroItems: HeroItem[] = heroGroups.flatMap((group) => group.items);
-
-/** Total number of operating companies shown in the hero. */
-export const heroCompanyCount = heroItems.length;
-
-export const founderSpotlight = {
+export const founderSpotlight: FounderSection = {
+  eyebrow: "Founder",
   name: "Dr. Vijaya Gajananda Vaidya",
   paragraphs: [
     "Late Chairman Dr. V. G. VAIDYA, a pioneering entrepreneur, founded a small business at 34 that grew into a leading business conglomerate in Nepal. Besides being the Honorary Counsel of the Philippines.",
     "He also actively contributed to social sectors such as the environment, education, health, and shelter for vulnerable groups. His diverse business interests spanned construction, tourism, aviation, fertilizers, heavy equipment, and more.",
     "Starting with a modest investment, he established partnerships with Korea and Japan, eventually becoming an authorized dealer for Toyota Motors in 1968 and founding Vaidya's Organization in 1981.",
   ],
+  photo: "/dr-vaidya2.jpg",
   yatraPdf: {
     href: "/vijay-yatra.pdf",
     label: "Read Vijay Yatra",
   },
-} as const;
+};
 
-export type Business = {
-  letter: string;
-  color: string;
-  category: string;
-  sub: string;
-  description: string;
-  image: string;
+export const philosophySection: PhilosophySection = {
+  eyebrow: "Philosophy",
+  title: "Our Values",
+  lead: "The principles that guide every decision across our four core sectors.",
+  visionLabel: "Vision",
+  missionLabel: "Mission",
+  valuesLabel: "Values",
 };
 
 export const businesses: Business[] = [
   {
-    letter: "M",
-    color: "#C41A1A",
+    sectorSlug: "mobility",
     category: "Mobility",
+    color: "#C41A1A",
     sub: "UTS · Trayana · Vaidya Energy",
     description:
       "From Toyota to Ather EV to Italian motorcycles, Nepal's most complete mobility portfolio, serving every segment of the market.",
     image: "/timeline/homepage.jpg",
   },
   {
-    letter: "C",
-    color: "#1D6DB5",
+    sectorSlug: "construction",
     category: "Construction",
+    color: "#1D6DB5",
     sub: "Huaxin Narayani · TCLI · TMCC · UHEEM",
     description:
       "From limestone quarries in Nuwakot to Nepal's largest cement plant (4,000 tons per day), a USD 250M joint venture with world leader Huaxin Cement.",
     image: "/sectors/construction.jpg",
   },
   {
-    letter: "H",
-    color: "#B45309",
+    sectorSlug: "hospitality",
     category: "Hospitality",
+    color: "#B45309",
     sub: "Sasvata Wildlife Resort · Himalayan Sasvata · Golden Thread",
     description:
       "VOITH Hospitality, a tribute to Nepal's timeless diversity. Three flagship destinations from the jungles of Chitwan to the gateway of Everest, turning natural and cultural heritage into world-class travel experiences.",
     image: "/sectors/hospitality.jpg",
   },
   {
-    letter: "I",
-    color: "#6B21A8",
+    sectorSlug: "diversified",
     category: "Other Industries",
+    color: "#6B21A8",
     sub: "WEAN · Lumbini · Pitstop · Philippines Consulate",
     description:
       "Micro-credit empowering millions of Nepali women, one of Nepal's largest insurance companies, a boutique automotive workshop, and the Honorary Consulate General of the Philippines, diversified services across Nepal.",
@@ -112,7 +114,41 @@ export const businesses: Business[] = [
   },
 ];
 
-export type Testimonial = { quote: string; author: string; role: string };
+export const businessesSection: BusinessesSection = {
+  eyebrow: "Sectors",
+  title: "Our Businesses",
+  lead: "Four pillars driving Nepal's growth, mobility, construction, hospitality, and diversified industry.",
+  linkLabel: "Learn more",
+  items: businesses,
+};
+
+export const globalSection: GlobalSection = {
+  eyebrow: "Nationwide Presence",
+  title: "High-Quality Products,\nTrusted Across",
+  titleAccent: "All of Nepal.",
+  description:
+    "From Toyota and Ather to XCMG and Huaxin Cement, VOITH brings world-class, high-quality products to customers in every corner of Nepal, backed by sales, service, and spare-parts networks spanning all seven provinces.",
+};
+
+export const milestonesSection: MilestonesSection = {
+  eyebrow: "Latest Milestones",
+  title: "A Conglomerate That Keeps Moving Forward",
+  lead: "From Nepal's first automotive distributors to Nepal's first EV journey to Kailash, VOITH has never stopped pioneering.",
+  readMoreLabel: "Read more",
+};
+
+export const historySection: HistorySection = {
+  kicker: "Toyota Nepal · United Traders Syndicate · VOITH",
+  title: "Our journey",
+  titleAccent: "so far",
+  intro:
+    "{count} milestones from {from} to {to} — scroll up and down to scrub the dial through six decades.",
+};
+
+export const futureSection: FutureSection = {
+  eyebrow: "Future",
+  title: "Future Endeavours",
+};
 
 export const testimonials: Testimonial[] = [
   {
@@ -152,3 +188,9 @@ export const testimonials: Testimonial[] = [
     role: "Scholar",
   },
 ];
+
+export const testimonialsSection: TestimonialsSection = {
+  eyebrow: "Voices",
+  title: "What People Say",
+  items: testimonials,
+};

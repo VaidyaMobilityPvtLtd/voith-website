@@ -9,24 +9,23 @@
  * To enrich the map over time, fill in the optional `city` / `label` fields
  * on any dot — the tooltip on the map shows them automatically. New dots can
  * be added the same way; `id` just needs to be unique.
+ *
+ * Part of the VOITH site content (CMS fallback). Relative imports only.
  */
 
-export type MapBrandKey =
-  | "toyota"
-  | "ather"
-  | "xcmg"
-  | "keeway"
-  | "ultraviolette"
-  | "huaxin"
-  | "sasvata";
+import type { MapBrand, MapDot } from "../lib/cms-types";
 
-export type MapBrand = {
-  key: MapBrandKey;
-  name: string;
-  /** Dot color as it appears on /nepal.svg (also used in the legend). */
-  color: string;
-  group: "automotive" | "others";
-  note?: string;
+export type { MapBrand, MapDot };
+
+/** Map image + legend/caption text around the dots. */
+export const footprintMap = {
+  image: "/nepal.svg",
+  imageAlt: "VOITH sales and service footprint across Nepal",
+  legendTitle: "On the map",
+  automotiveLabel: "Automotive",
+  othersLabel: "Others",
+  caption:
+    "Sales, service & experience points across all seven provinces of Nepal",
 };
 
 export const mapBrands: MapBrand[] = [
@@ -55,20 +54,6 @@ export const mapBrands: MapBrand[] = [
     note: "Flatlands to Mountains",
   },
 ];
-
-export type MapDot = {
-  id: string;
-  brand: MapBrandKey;
-  /** % from the left edge of the map image. */
-  x: number;
-  /** % from the top edge of the map image. */
-  y: number;
-  /** Marker size multiplier (1 = standard dot). */
-  size?: number;
-  /** Optional details shown in the tooltip — fill in as info becomes known. */
-  city?: string;
-  label?: string;
-};
 
 export const mapDots: MapDot[] = [
   // toyota — 10 dots (west to east)

@@ -1,54 +1,52 @@
 import Link from "next/link";
-import {
-  businesses,
-  globalFeatures,
-  industryDropdown,
-  milestones,
-  pageMeta,
-  routes,
-  sectorPages,
-  sectorPlaceholderImages,
-  type SectorSlug,
-} from "@/data/content";
+import type {
+  Business,
+  GlobalFeature,
+  IndustriesPageContent,
+  Milestone,
+  SectorPage,
+} from "@/lib/cms-types";
+import { findSector } from "@/lib/content-helpers";
+import { routes } from "@/lib/routes";
 import PageShell from "./PageShell";
 import Reveal from "../Reveal";
 
-const meta = pageMeta.industries;
+type Props = {
+  page: IndustriesPageContent;
+  foundedYear: number;
+  /** `home.businesses.items`: one stacked block per sector. */
+  businesses: Business[];
+  sectors: SectorPage[];
+  globalFeatures: GlobalFeature[];
+  milestones: Milestone[];
+};
 
-const slugByCategory = industryDropdown.reduce<Record<string, SectorSlug>>(
-  (acc, item) => {
-    acc[item.label] = item.slug;
-    return acc;
-  },
-  {},
-);
-
-export default function IndustriesPageView() {
+export default function IndustriesPageView({
+  page,
+  foundedYear,
+  businesses,
+  sectors,
+  globalFeatures,
+  milestones,
+}: Props) {
   return (
-    <PageShell
-      theme="industries"
-      eyebrow={meta.eyebrow}
-      title={meta.title}
-      description={meta.description}
-      stat={meta.stat}
-      statLabel={meta.statLabel}
-      heroImage={meta.heroImage}
-    >
+    <PageShell theme="industries" hero={page.hero} foundedYear={foundedYear}>
       <section className="ind-sectors">
         <Reveal as="h2" className="pg-section-title">
-          Four core sectors
+          {page.sectorsHeading}
         </Reveal>
         <div className="ind-sector-stack">
           {businesses.map((b, i) => {
-            const slug = slugByCategory[b.category];
-            const sector = slug ? sectorPages[slug] : undefined;
+            const sector = b.sectorSlug
+              ? findSector(sectors, b.sectorSlug)
+              : undefined;
+            const slug = sector?.slug;
             const companies = sector?.brands ?? [];
-            const image =
-              (slug ? sectorPlaceholderImages[slug] : undefined) ?? b.image;
+            const image = sector?.heroImage || b.image;
             return (
               <Reveal
                 as="article"
-                key={b.category}
+                key={`${i}-${b.category}`}
                 className={`ind-sector${i % 2 === 1 ? " ind-sector--flip" : ""}`}
                 style={{ "--sector-color": b.color } as React.CSSProperties}
               >
@@ -133,12 +131,12 @@ export default function IndustriesPageView() {
 
       <section className="pg-partners">
         <Reveal as="h2" className="pg-section-title pg-section-title--light">
-          Global reach
+          {page.globalHeading}
         </Reveal>
         <div className="pg-partner-grid">
           {globalFeatures.map((f, i) => (
             <Reveal
-              key={f.title}
+              key={`${i}-${f.title}`}
               delay={((i % 3) + 1) as 1 | 2 | 3}
               className="pg-partner-card"
             >
@@ -152,13 +150,13 @@ export default function IndustriesPageView() {
 
       <section className="pg-timeline-block">
         <Reveal as="h2" className="pg-section-title">
-          Recent milestones
+          {page.milestonesHeading}
         </Reveal>
         <ol className="pg-milestone-track">
           {milestones.map((m, i) => (
             <Reveal
               as="li"
-              key={m.title}
+              key={m.slug}
               delay={((i % 3) + 1) as 1 | 2 | 3}
               className="pg-milestone-item"
             >

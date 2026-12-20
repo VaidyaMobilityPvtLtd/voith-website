@@ -1,26 +1,19 @@
 import Link from "next/link";
-import {
-  routes,
-  sectorPages,
-  sectorPlaceholderImages,
-  type SectorSlug,
-} from "@/data/content";
+import type { SectorBrand, SectorPage } from "@/lib/cms-types";
+import { routes } from "@/lib/routes";
 import BrandDetailSections from "./BrandDetailSections";
 import BrandChildrenCarousel from "../BrandChildrenCarousel";
 import BrandChildrenTabs from "../BrandChildrenTabs";
 import CardMedia from "../CardMedia";
 import Reveal from "../Reveal";
 
-type Props = { slug: SectorSlug; companySlug: string };
+type Props = { sector: SectorPage; company: SectorBrand };
 
-export default function CompanyPageView({ slug, companySlug }: Props) {
-  const data = sectorPages[slug];
-  const company = data.brands.find((b) => b.slug === companySlug);
-  if (!company) return null;
+export default function CompanyPageView({ sector: data, company }: Props) {
+  const slug = data.slug;
+  const fallbackImage = data.heroImage;
 
-  const fallbackImage = sectorPlaceholderImages[slug];
-
-  const siblings = data.brands.filter((b) => b.slug !== companySlug);
+  const siblings = data.brands.filter((b) => b.slug !== company.slug);
   const children = company.children ?? [];
   const detail = company.detail;
   const companyBase = `${routes.industries}/${slug}/${company.slug}`;
@@ -36,12 +29,10 @@ export default function CompanyPageView({ slug, companySlug }: Props) {
           className="brand-hero-bg"
           aria-hidden="true"
           style={{
-            backgroundImage: `url(${company.image ?? fallbackImage})`,
-            ...(company.slug === "philippines-consulate"
-              ? { backgroundPosition: "center 58%" }
-              : company.slug === "himalayan-sasvata"
-                ? { backgroundPosition: "center 45%" }
-                : {}),
+            backgroundImage: `url(${company.image || fallbackImage})`,
+            ...(company.heroImagePosition
+              ? { backgroundPosition: company.heroImagePosition }
+              : {}),
           }}
         />
         <div className="brand-hero-shade" aria-hidden="true" />
@@ -86,7 +77,7 @@ export default function CompanyPageView({ slug, companySlug }: Props) {
                 aria-label={`${company.name} at a glance`}
               >
                 {detail!.stats!.map((s, i) => (
-                  <li key={s.label} className="sec-stat-card">
+                  <li key={`${i}-${s.label}`} className="sec-stat-card">
                     <span className="sec-stat-card-n" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -100,7 +91,7 @@ export default function CompanyPageView({ slug, companySlug }: Props) {
 
           <Reveal className="brand-feature" delay={1}>
             <CardMedia
-              image={company.image ?? fallbackImage}
+              image={company.image || fallbackImage}
               mark={company.mark}
               name={company.name}
               color={data.color}
@@ -245,7 +236,7 @@ export default function CompanyPageView({ slug, companySlug }: Props) {
                     className="sec-other-card"
                   >
                     <CardMedia
-                      image={b.image ?? fallbackImage}
+                      image={b.image || fallbackImage}
                       logo={b.logo}
                       mark={b.mark}
                       name={b.name}

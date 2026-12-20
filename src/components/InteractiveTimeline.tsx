@@ -1,7 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { storyMilestones } from "@/data/content";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import type { HistorySection, StoryMilestone } from "@/lib/cms-types";
 
 // SVG world, vertical arc anchored to the right edge
 const VBW = 560;
@@ -17,15 +25,41 @@ const COMPACT_MQ = "(max-width: 768px)";
 
 type Point = { x: number; y: number };
 
+/**
+ * Rounds to 3 decimals. Math.cos/sin can differ in the last bits between the
+ * server and the browser, which made the SSR'd SVG coordinates mismatch on
+ * hydration; rounding makes every value derived from `polar` deterministic.
+ */
+function round3(n: number): number {
+  return Math.round(n * 1000) / 1000;
+}
+
 function polar(theta: number, radius = R): Point {
   return {
-    x: CX - radius * Math.cos(theta),
-    y: CY - radius * Math.sin(theta),
+    x: round3(CX - radius * Math.cos(theta)),
+    y: round3(CY - radius * Math.sin(theta)),
   };
 }
 
-export default function InteractiveTimeline() {
-  const items = storyMilestones;
+/**
+ * Renders the intro line, replacing `{count}` with the number of items and
+ * `{from}` / `{to}` with the first / last year (bold).
+ */
+function renderIntro(
+  text: string,
+  values: { count: string; from: string; to: string },
+): ReactNode[] {
+  return text.split(/(\{count\}|\{from\}|\{to\})/).map((part, i) => {
+    if (part === "{count}") return <Fragment key={i}>{values.count}</Fragment>;
+    if (part === "{from}") return <strong key={i}>{values.from}</strong>;
+    if (part === "{to}") return <strong key={i}>{values.to}</strong>;
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+}
+
+type Props = { section: HistorySection; items: StoryMilestone[] };
+
+export default function InteractiveTimeline({ section, items }: Props) {
   const last = items.length - 1;
   const [progress, setProgress] = useState(0); // 0..1, derived from scroll position
   const [compact, setCompact] = useState(false);
@@ -148,14 +182,17 @@ export default function InteractiveTimeline() {
     >
       <div className="arc-tl-pin">
         <header className="arc-tl-head">
-          <p className="arc-tl-kicker">Toyota Nepal · United Traders Syndicate · VOITH</p>
+          <p className="arc-tl-kicker">{section.kicker}</p>
           <h2 id="arc-tl-heading" className="arc-tl-title">
-            Our journey
-            <span className="arc-tl-title-accent"> so far</span>
+            {section.title}
+            <span className="arc-tl-title-accent"> {section.titleAccent}</span>
           </h2>
           <p className="arc-tl-intro">
-            {items.length} milestones from <strong>1960</strong> to <strong>2025</strong> — scroll up
-            and down to scrub the dial through six decades.
+            {renderIntro(section.intro, {
+              count: String(items.length),
+              from: items[0]?.year ?? "",
+              to: items[last]?.year ?? "",
+            })}
           </p>
         </header>
 

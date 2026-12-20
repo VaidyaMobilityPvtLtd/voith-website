@@ -1,19 +1,21 @@
 /**
- * Content barrel, re-exports every section so existing `@/data/content`
- * imports keep working unchanged. Do NOT add content here; edit the
- * page-wise files instead:
+ * Content barrel for the CMS fallback. Components and pages do NOT import
+ * this (they receive content from `getContent()` in src/lib/cms.ts); only
+ * src/lib/cms-fallback.ts reads the data files. Edit the page-wise files:
  *
- *   shared.ts          site-wide: company, routes, nav, footer, page meta
- *   home.ts            home page sections
- *   industries/        sectorPages split per sector (mobility, construction,
- *                      hospitality, diversified) + types + helpers
- *   impact.ts          milestones, story timeline, footprint map
+ *   shared.ts          site-wide: company, nav, footer, page heroes
+ *   home.ts            home page sections + default section order
+ *   industries/        sectors split per sector (mobility, construction,
+ *                      hospitality, diversified) + types + dropdown
+ *   impact.ts          milestones, story timeline, impact page literals
  *   footprint-map.ts   Nepal map (/nepal.svg) brands + dot markers
- *   people.ts          family, leadership, teams
+ *   people.ts          founder, management, family teams
  *   future.ts          future page
- *   contact.ts         contact desk, offices, topics
+ *   contact.ts         contact desk, form panel, map
  *   why.ts             why-choose-us
  *   legal.ts           legal / privacy
+ *
+ * Relative imports only, no React/Next (the CMS API's seed imports these).
  */
 export * from "./shared";
 export * from "./home";

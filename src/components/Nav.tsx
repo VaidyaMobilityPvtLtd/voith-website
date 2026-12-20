@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { industryDropdown, navLinks, routes } from "@/data/content";
-import Logo from "../../public/voithlogo-nav.png";
+import type { IndustryDropdownItem, NavContent } from "@/lib/cms-types";
+import { routes } from "@/lib/routes";
 
 const DRAWER_MQ = "(max-width: 900px)";
 
@@ -16,7 +16,14 @@ function isActive(pathname: string, href: string) {
   return pathname === href;
 }
 
-export default function Nav() {
+type Props = {
+  nav: NavContent;
+  /** Nav bar logo URL (`site.navLogo`). */
+  logo: string;
+  industryDropdown: IndustryDropdownItem[];
+};
+
+export default function Nav({ nav, logo, industryDropdown }: Props) {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,17 +74,19 @@ export default function Nav() {
     <nav id="nav" className={menuOpen ? "nav-open" : undefined}>
       <div className="nav-l">
         <Link href={routes.home} className="nav-logo" aria-label="VOITH home">
-          <Image
-            src={Logo}
-            alt="VOITH"
-            width={128}
-            height={128}
-            priority
-            className="nav-logo-img"
-          />
+          {logo ? (
+            <Image
+              src={logo}
+              alt="VOITH"
+              width={128}
+              height={128}
+              priority
+              className="nav-logo-img"
+            />
+          ) : null}
         </Link>
         <ul className="nav-links" id={drawerId}>
-          {navLinks.map((l) => {
+          {nav.links.map((l) => {
             const active = isActive(pathname, l.href);
             if (l.href === routes.industries) {
               return (
@@ -133,31 +142,33 @@ export default function Nav() {
             );
           })}
           <li className="nav-drawer-cta">
-            <Link href={routes.contact} className="nav-btn">
-              Contact VOITH
+            <Link href={nav.ctaHref} className="nav-btn">
+              {nav.ctaLabel}
             </Link>
           </li>
         </ul>
       </div>
-      <div className="nav-r">  
-        <span className="nav-est">Est. 1964</span>
-        <Link href={routes.contact} className="nav-btn nav-btn-desk">
-          Contact VOITH
+      <div className="nav-r">
+        <span className="nav-est">{nav.estLabel}</span>
+        <Link href={nav.ctaHref} className="nav-btn nav-btn-desk">
+          {nav.ctaLabel}
         </Link>
-        <a
-          className="nav-phil"
-          href="https://philcongen.voith.com.np/"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Consulate of the Philippines in Nepal"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/phil_logo.svg"
-            alt="Consulate of the Philippines in Nepal"
-            className="nav-phil-img"
-          />
-        </a>
+        {nav.partnerLogo ? (
+          <a
+            className="nav-phil"
+            href={nav.partnerHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={nav.partnerTitle}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={nav.partnerLogo}
+              alt={nav.partnerTitle}
+              className="nav-phil-img"
+            />
+          </a>
+        ) : null}
         <button
           type="button"
           className="nav-toggle"

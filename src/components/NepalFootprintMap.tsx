@@ -1,42 +1,41 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  mapBrands,
-  mapDots,
-  type MapBrand,
-  type MapBrandKey,
-} from "@/data/content";
+import type { FootprintContent, MapBrand } from "@/lib/cms-types";
 
-const MAP_IMG = "/nepal.svg";
 /** Base dot width as % of the map image (source markers are ~16px of 1341). */
 const DOT_SIZE_PCT = 1.6;
 
-export default function NepalFootprintMap() {
-  const [hovered, setHovered] = useState<MapBrandKey | null>(null);
-  const [pinned, setPinned] = useState<MapBrandKey | null>(null);
+export default function NepalFootprintMap({
+  footprint,
+}: {
+  footprint: FootprintContent;
+}) {
+  const { brands: mapBrands, dots: mapDots } = footprint;
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
   const active = pinned ?? hovered;
 
   const brandByKey = useMemo(
     () => new Map(mapBrands.map((b) => [b.key, b])),
-    []
+    [mapBrands]
   );
   const dotCounts = useMemo(() => {
-    const counts = new Map<MapBrandKey, number>();
+    const counts = new Map<string, number>();
     for (const d of mapDots) {
       counts.set(d.brand, (counts.get(d.brand) ?? 0) + 1);
     }
     return counts;
-  }, []);
+  }, [mapDots]);
 
   const automotive = mapBrands.filter((b) => b.group === "automotive");
-  const others = mapBrands.filter((b) => b.group === "others");
+  const others = mapBrands.filter((b) => b.group !== "automotive");
 
   const legendProps = {
     counts: dotCounts,
     pinned,
     onHover: setHovered,
-    onToggle: (key: MapBrandKey) => {
+    onToggle: (key: string) => {
       // A deliberate click supersedes hover intent. Clearing `hovered` here
       // also prevents a stuck filter on touch devices, where a tap fires
       // mouseenter (setting hovered) but the re-tap that unpins never fires
@@ -52,8 +51,8 @@ export default function NepalFootprintMap() {
         <div className="nm-frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={MAP_IMG}
-            alt="VOITH sales and service footprint across Nepal"
+            src={footprint.image}
+            alt={footprint.imageAlt}
             className="nm-map-img"
             loading="lazy"
           />
@@ -74,7 +73,7 @@ export default function NepalFootprintMap() {
               const style = {
                 left: `${dot.x}%`,
                 top: `${dot.y}%`,
-                width: `${DOT_SIZE_PCT * (dot.size ?? 1)}%`,
+                width: `${DOT_SIZE_PCT * (dot.size || 1)}%`,
                 background: brand.color,
               };
               const tip = (
@@ -115,14 +114,22 @@ export default function NepalFootprintMap() {
         </div>
 
         <aside className="nm-legend" aria-label="Map legend">
-          <p className="nm-legend-title">On the map</p>
-          <LegendGroup label="Automotive" brands={automotive} {...legendProps} />
-          <LegendGroup label="Others" brands={others} {...legendProps} />
+          <p className="nm-legend-title">{footprint.legendTitle}</p>
+          <LegendGroup
+            label={footprint.automotiveLabel}
+            brands={automotive}
+            {...legendProps}
+          />
+          <LegendGroup
+            label={footprint.othersLabel}
+            brands={others}
+            {...legendProps}
+          />
         </aside>
       </div>
 
       <p className="nm-caption">
-        Sales, service &amp; experience points across all seven provinces of Nepal
+        {footprint.caption}
       </p>
     </div>
   );
@@ -138,10 +145,10 @@ function LegendGroup({
 }: {
   label: string;
   brands: MapBrand[];
-  counts: Map<MapBrandKey, number>;
-  pinned: MapBrandKey | null;
-  onHover: (key: MapBrandKey | null) => void;
-  onToggle: (key: MapBrandKey) => void;
+  counts: Map<string, number>;
+  pinned: string | null;
+  onHover: (key: string | null) => void;
+  onToggle: (key: string) => void;
 }) {
   return (
     <>

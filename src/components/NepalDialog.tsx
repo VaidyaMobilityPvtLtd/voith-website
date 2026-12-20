@@ -1,13 +1,31 @@
 "use client";
 
-import { footprintBrands, type FootprintBrand } from "@/data/content";
 import { useEffect, useRef } from "react";
+
+/**
+ * Legacy footprint table row. This dialog (and WorldMap, which opens it) are
+ * not rendered anywhere; the live map is NepalFootprintMap. Kept for reference
+ * and fed by props so nothing here reads src/data directly.
+ */
+export type FootprintBrand = {
+  brand: string;
+  color: string;
+  category: "automotive" | "others";
+  sales?: number;
+  service?: number;
+  others?: number | string;
+  notes?: string;
+};
 
 const MAP_IMG = "/Voith_Nepal.png";
 
-type Props = { open: boolean; onClose: () => void };
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  footprintBrands: FootprintBrand[];
+};
 
-export default function NepalDialog({ open, onClose }: Props) {
+export default function NepalDialog({ open, onClose, footprintBrands }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

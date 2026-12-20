@@ -1,34 +1,32 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { routes } from "@/data/content";
+import type { PageHero } from "@/lib/cms-types";
+import { withYears } from "@/lib/content-helpers";
+import { routes } from "@/lib/routes";
 
 type PageShellProps = {
-  theme: "industries" | "impact" | "people" | "future" | "contact";
-  eyebrow: string;
-  title: string;
-  description: string;
-  stat?: string;
-  statLabel?: string;
-  heroImage: string;
+  theme: "industries" | "impact" | "people" | "future" | "contact" | "why" | "legal";
+  hero: PageHero;
+  /** `site.foundedYear`, for the `{years}` token in `hero.stat`. */
+  foundedYear: number;
   children: ReactNode;
 };
 
 export default function PageShell({
   theme,
-  eyebrow,
-  title,
-  description,
-  stat,
-  statLabel,
-  heroImage,
+  hero,
+  foundedYear,
   children,
 }: PageShellProps) {
+  const { eyebrow, title, description, statLabel, heroImage } = hero;
+  const stat = hero.stat ? withYears(hero.stat, foundedYear) : "";
+
   return (
     <div className={`pg pg-${theme}`}>
       <header className="pg-hero">
         <div
           className="pg-hero-bg"
-          style={{ backgroundImage: `url(${heroImage})` }}
+          style={heroImage ? { backgroundImage: `url(${heroImage})` } : undefined}
           aria-hidden="true"
         />
         <div className="pg-hero-shade" aria-hidden="true" />

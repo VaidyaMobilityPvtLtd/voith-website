@@ -1,17 +1,13 @@
-// Impact page content: milestones, story timeline, footprint map
-// Part of the VOITH site content. Edit freely, re-exported via data/content.ts.
+// Impact page content: milestones, story timeline, page literals
+// Part of the VOITH site content (CMS fallback). Edit freely; assembled into
+// the content bundle by src/lib/cms-fallback.ts.
+//
+// Relative imports only, no React/Next: the CMS API's seed script imports
+// these files through tsx.
 
-export type Milestone = {
-  /** URL segment for the detail page at /milestones/[slug]. */
-  slug: string;
-  date: string;
-  title: string;
-  description: string;
-  /** Short category label shown above the title on the detail hero. */
-  category: string;
-  /** Hero / card image for the detail page. */
-  heroImage: string;
-};
+import type { Milestone, StoryMilestone } from "../lib/cms-types";
+
+export type { Milestone, StoryMilestone };
 
 export const milestones: Milestone[] = [
   {
@@ -60,21 +56,6 @@ export const milestones: Milestone[] = [
       "VOITH ventures into cement with Huaxin Cement Co. Ltd., USD 250M investment, production from May 2022 at 4,000 tons per day between Kathmandu and Pokhara, employing around 1,000 personnel.",
   },
 ];
-
-/** Look up a single milestone by its URL slug. */
-export function getMilestone(slug: string): Milestone | undefined {
-  return milestones.find((m) => m.slug === slug);
-}
-
-export type StoryMilestone = {
-  year: string;
-  chipLabel: string;
-  topic: string;
-  body: string;
-  image: string;
-  /** CSS object-position / background-position for image framing in timeline cards */
-  imagePosition?: string;
-};
 
 /** VOITH Profile 2026, Our History timeline (Canva pages 8–9, 1960–2025). */
 export const storyMilestones: StoryMilestone[] = [
@@ -264,6 +245,35 @@ export const storyMilestones: StoryMilestone[] = [
   },
 ];
 
+/** Literal text and media on the /impact page (hero lives in shared.ts). */
+export const impactPage = {
+  metaTitle: "Impact · VOITH",
+  missionLabel: "Mission",
+  visionLabel: "Vision",
+  valuesLabel: "Values",
+  voices: {
+    heading: "Voices of trust",
+    video: "/DrToyoda.mp4",
+    videoPoster: "/dr-toyoda-poster.jpg",
+    moreEyebrow: "Testimonials",
+    moreTitle: "More Voices",
+    moreLead:
+      "Leaders, partners, and institutions on what it means to work alongside VOITH.",
+  },
+  timeline: {
+    kicker: "Six decades of impact",
+    title: "Moments that",
+    titleAccent: "shaped Nepal",
+    intro:
+      "From the first Toyota on Kathmandu’s roads to the journey to Kailash — scroll, drag or use the arrows to travel through the milestones that built our story.",
+  },
+};
+
+/*
+ * Legacy footprint data (brand counts + lon/lat markers). Only used by the
+ * unused WorldMap/NepalDialog components; the live Nepal map reads
+ * footprint-map.ts. Not part of the CMS bundle.
+ */
 export type FootprintBrand = {
   brand: string;
   color: string;

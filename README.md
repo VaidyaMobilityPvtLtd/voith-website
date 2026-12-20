@@ -19,6 +19,78 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Content management (CMS)
+
+Every text, image and list on the site can be edited in the **admin panel**, without touching code.
+
+| Part | Folder | Address (local) |
+| --- | --- | --- |
+| Website (Next.js) | `/` | http://localhost:3000 |
+| Content API (Express + PostgreSQL) | `server/` | http://localhost:4100 |
+| Admin panel (React + Mantine) | `admin/` | http://localhost:5180 |
+
+The website reads all its content from the API in one request (`GET /api/public/content`).
+If the API can't be reached, it uses the content bundled in `src/data`, so the site never goes down
+because of the CMS.
+
+### First-time setup
+
+Needs Node.js 20+ and Docker Desktop.
+
+```bash
+npm install
+cp server/.env.example server/.env    # then set JWT_SECRET and SEED_ADMIN_PASSWORD
+cp admin/.env.example admin/.env
+npm run db:up                         # PostgreSQL in Docker, port 5450
+npm run setup:cms                     # installs server + admin, creates tables, imports the current site content
+```
+
+The import copies everything the site shows today (pages, sections, sectors, companies, brands,
+milestone articles) into the database, and creates the first admin from `SEED_ADMIN_EMAIL` /
+`SEED_ADMIN_PASSWORD` in `server/.env`. Run `npm run seed --prefix server -- --force` to reset the
+content to the site's bundled content again (people, files and messages are kept).
+
+For local development the site's connection settings live in `.env.development.local`
+(git-ignored); the values must match `server/.env`:
+
+```
+CMS_API_URL=http://localhost:4100
+NEXT_PUBLIC_CMS_API_URL=http://localhost:4100
+CMS_PREVIEW_TOKEN=…        # = PREVIEW_TOKEN in server/.env
+REVALIDATE_SECRET=…        # = REVALIDATE_SECRET in server/.env
+PREVIEW_SECRET=…           # = PREVIEW_SECRET in server/.env
+```
+
+### Every day
+
+```bash
+npm run db:up      # if Docker isn't already running it
+npm run dev:all    # website + API + admin together; Ctrl+C stops all three
+```
+
+### How editing works
+
+- **Draft → Publish.** Saving keeps a draft that only editors see. **Preview** opens the real site
+  with the draft. **Publish** puts it live; the site refreshes within seconds.
+- **History.** Every publish is kept (last 30 per item). Open History to compare or restore one.
+- **Landing page.** Drag sections into any order and switch any of them off.
+- **Images and files** go to Cloudinary when `CLOUDINARY_*` is set in `server/.env`; otherwise they
+  are stored in `server/uploads` (fine for testing, not for production).
+  SVG uploads need Cloudinary. Image fields accept library files or paths on the site, not
+  images hosted on other websites (the site's image optimizer can't load those).
+- **Inbox.** Contact-form messages are stored and shown in the admin; set `SMTP_*` and
+  `NOTIFY_EMAIL` in `server/.env` to also get an email for each one.
+- **People.** Admins manage users; editors can edit and publish content.
+- Two people editing the same item at once get a warning instead of overwriting each other.
+
+### Tests
+
+```bash
+npm test                       # website (content loading and fallback)
+npm test --prefix server       # API, against the voith_cms_test database in Docker
+npm test --prefix admin        # admin helpers
+```
+
 ## Scripts
 
 | Script          | What it does                  |
@@ -27,6 +99,9 @@ Open http://localhost:3000.
 | `npm run build` | Production build              |
 | `npm run start` | Run the built app             |
 | `npm run lint`  | Run Next.js lint              |
+| `npm run dev:all` | Website + CMS API + admin together |
+| `npm run db:up` / `db:down` | Start / stop PostgreSQL in Docker |
+| `npm run setup:cms` | Install the API and admin, create tables, import content |
 
 ## Project structure
 

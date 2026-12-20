@@ -1,31 +1,36 @@
-// Site-wide content: company info, routes, nav, page meta, footer, global features
-// Part of the VOITH site content. Edit freely, re-exported via data/content.ts.
+// Site-wide content: company info, nav, footer, page heroes, global features
+// Part of the VOITH site content (CMS fallback). Edit freely; assembled into
+// the content bundle by src/lib/cms-fallback.ts.
+//
+// Relative imports only, no React/Next: the CMS API's seed script imports
+// these files through tsx.
+
+import { routes } from "../lib/routes";
+import type {
+  FooterContent,
+  GlobalFeature,
+  NavContent,
+  NavLink,
+  PageHero,
+} from "../lib/cms-types";
 
 export const VOITH_FOUNDED_YEAR = 1964;
 
 /** Full legal / brand name (VOITH). */
 export const companyFullName =
-  "Vaidya's Organization of Industries & Trading Houses" as const;
+  "Vaidya's Organization of Industries & Trading Houses";
 
-export const companyTagline = "Serving · Caring · Growing Together" as const;
+export const companyTagline = "Serving · Caring · Growing Together";
 
-/** Full calendar years since founding; increments each January 1. */
-export function getYearsSinceFounding(): number {
-  return new Date().getFullYear() - VOITH_FOUNDED_YEAR;
-}
+/** Default document title and description (root layout metadata). */
+export const siteMeta = {
+  metaTitle: `VOITH · ${companyFullName}`,
+  metaDescription:
+    "From Toyota to Ather Energy to cement, VOITH has been pioneering Nepal's industrial and economic growth for over six decades.",
+};
 
-export const routes = {
-  home: "/",
-  industries: "/industries",
-  impact: "/impact",
-  people: "/people",
-  future: "/future",
-  contact: "/contact",
-  whyChooseUs: "/why-choose-us",
-  legal: "/legal",
-} as const;
-
-export type NavLink = { label: string; href: string };
+/** Logo used in the nav bar and footer. */
+export const navLogo = "/voithlogo-nav.png";
 
 export const navLinks: NavLink[] = [
   { label: "Industries", href: routes.industries },
@@ -34,7 +39,21 @@ export const navLinks: NavLink[] = [
   { label: "Future", href: routes.future },
 ];
 
-export const pageMeta = {
+export const navContent: NavContent = {
+  links: navLinks,
+  estLabel: "Est. 1964",
+  ctaLabel: "Contact VOITH",
+  ctaHref: routes.contact,
+  partnerLogo: "/phil_logo.svg",
+  partnerHref: "https://philcongen.voith.com.np/",
+  partnerTitle: "Consulate of the Philippines in Nepal",
+};
+
+/** Hero blocks of the inner pages (rendered by PageShell). */
+export const pageMeta: Record<
+  "industries" | "impact" | "people" | "future" | "contact" | "why" | "legal",
+  PageHero
+> = {
   industries: {
     eyebrow: "Our Group",
     title: "Industries & Businesses",
@@ -49,7 +68,8 @@ export const pageMeta = {
     title: "Impact & Legacy",
     description:
       "Partnerships, values, and milestones that reflect VOITH's commitment to Nepal's people and institutions.",
-    stat: "60+",
+    // `{years}` is replaced with the years since founding at render time.
+    stat: "{years}+",
     statLabel: "Years of contribution",
     heroImage: "/impact-hero.jpg",
   },
@@ -80,9 +100,31 @@ export const pageMeta = {
     statLabel: "Typical reply",
     heroImage: "/contact-hero.jpg",
   },
-} as const;
+  why: {
+    eyebrow: "Why VOITH",
+    title: "Why Choose Us",
+    description:
+      "Six decades, four sectors, and world-class partners: the reasons customers and partners across Nepal keep choosing VOITH.",
+    stat: "{years}+",
+    statLabel: "Years of trust",
+    heroImage: "/IndustriesHero.jpg",
+  },
+  legal: {
+    eyebrow: "Legal",
+    title: "Legal & Privacy",
+    description:
+      "How VOITH handles the information you share with us, and the terms that apply when you use this website.",
+    heroImage: "/contact-hero.jpg",
+  },
+};
 
-export const values = [
+export const vision =
+  "Pioneering in all industries to flourish and bring prosperity to society, bolstering the standard of living, knowledge, and quality of life for people in Nepal.";
+
+export const mission =
+  "Continuous sustainable growth and improvement by adapting to the environment and the needs of the country.";
+
+export const values: string[] = [
   "United",
   "Power of Identity",
   "Business Ethics",
@@ -92,9 +134,9 @@ export const values = [
   "Sustainability",
   "Trust",
   "Pioneering",
-] as const;
+];
 
-export const globalFeatures = [
+export const globalFeatures: GlobalFeature[] = [
   {
     icon: "🤝",
     title: "10+ International Partners",
@@ -113,19 +155,30 @@ export const globalFeatures = [
     description:
       "Dealer and service networks across every province in Nepal, with 30+ Ather Grid fast-chargers and an expanding footprint from east to west.",
   },
-] as const;
+];
 
-/** Same destinations as the main nav, plus Contact. */
+/** Same destinations as the main nav, plus Contact (footer "Links" column). */
 export const footerLinks: NavLink[] = [
   ...navLinks,
+  { label: "Why Choose Us", href: routes.whyChooseUs },
   { label: "Contact", href: routes.contact },
+  { label: "Legal", href: routes.legal },
 ];
+
+export const footerContent: FooterContent = {
+  linksHeading: "Links",
+  links: footerLinks,
+  socialHeading: "Follow us",
+  contactHeading: "General inquiries",
+  rightsText: "All rights reserved.",
+};
 
 export type FooterColumn = { heading: string; links: NavLink[] };
 
 /**
- * Grouped footer navigation. Every href resolves to a real page or to an
- * on-page section anchor that exists in the codebase (e.g. #history, #global).
+ * Grouped footer navigation (not rendered by the current footer, which shows
+ * `footerLinks`; kept for reference). Every href resolves to a real page or to
+ * an on-page section anchor that exists in the codebase.
  */
 export const footerColumns: FooterColumn[] = [
   {
@@ -168,7 +221,7 @@ export const footerColumns: FooterColumn[] = [
   },
 ];
 
-export const footerSocial = [
+export const footerSocial: NavLink[] = [
   { label: "Facebook", href: "https://www.facebook.com/" },
   { label: "Instagram", href: "https://www.instagram.com/" },
   { label: "TikTok", href: "https://www.tiktok.com/" },
@@ -176,7 +229,7 @@ export const footerSocial = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/vaidya-s-organization-of-industries-trading-houses/",
   },
-] as const;
+];
 
 export const footerContact = {
   email: "info@voith.com.np",
@@ -187,4 +240,4 @@ export const footerContact = {
     "P.O. BOX: 233/2640,",
     "Kathmandu, Nepal",
   ],
-} as const;
+};

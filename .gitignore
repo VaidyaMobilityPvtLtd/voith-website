@@ -35,3 +35,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# VOITH CMS (server/ + admin/)
+server/node_modules
+server/dist
+server/uploads
+admin/node_modules
+admin/dist
+!.env.example

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { SectorMarqueeItem } from "@/data/content";
+import type { SectorMarqueeItem } from "@/lib/content-helpers";
 
 type Props = {
   /** Sector label, used in the band's eyebrow, e.g. "Mobility". */

@@ -1,0 +1,27 @@
+# Local PostgreSQL for the VOITH CMS (server/). Host port 5450 avoids the other
+# local Postgres instances (5432, 5433, 5436...).
+#   docker compose up -d        start
+#   docker compose down         stop (data kept)
+#   docker compose down -v      stop and wipe all data
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: voith-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: voith
+      POSTGRES_PASSWORD: voith
+      POSTGRES_DB: voith_cms
+    ports:
+      - "5450:5432"
+    volumes:
+      - voith-pgdata:/var/lib/postgresql/data
+      - ./server/docker/init-test-db.sql:/docker-entrypoint-initdb.d/01-init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voith -d voith_cms"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  voith-pgdata:

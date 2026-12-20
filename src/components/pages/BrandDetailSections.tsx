@@ -1,4 +1,4 @@
-import type { BrandDetail } from "@/data/content";
+import type { BrandDetail } from "@/lib/cms-types";
 import Reveal from "../Reveal";
 
 const stagger = (i: number) => (((i % 3) + 1) as 1 | 2 | 3);
@@ -101,7 +101,7 @@ export default function BrandDetailSections({
               Lineup
             </Reveal>
             <Reveal as="h2" className="brand-section-title" delay={1}>
-              {detail.lineupLabel ?? "Available in Nepal"}
+              {detail.lineupLabel || "Available in Nepal"}
             </Reveal>
           </div>
           <div className="brand-lineup-grid">
@@ -156,7 +156,7 @@ export default function BrandDetailSections({
               Locations
             </Reveal>
             <Reveal as="h2" className="brand-section-title" delay={1}>
-              {detail.locationsLabel ?? "Find us"}
+              {detail.locationsLabel || "Find us"}
             </Reveal>
           </div>
           <div className="brand-loc-grid">

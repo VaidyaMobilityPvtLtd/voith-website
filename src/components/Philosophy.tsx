@@ -1,20 +1,19 @@
 import Reveal from "./Reveal";
-import { values } from "@/data/content";
+import type { PhilosophySection } from "@/lib/cms-types";
 
-const blocks = [
-  {
-    label: "Vision",
-    body:
-      "Pioneering in all industries to flourish and bring prosperity to society, bolstering the standard of living, knowledge, and quality of life for people in Nepal.",
-  },
-  {
-    label: "Mission",
-    body:
-      "Continuous sustainable growth and improvement by adapting to the environment and the needs of the country.",
-  },
-] as const;
+type Props = {
+  section: PhilosophySection;
+  vision: string;
+  mission: string;
+  values: string[];
+};
 
-export default function Philosophy() {
+export default function Philosophy({ section, vision, mission, values }: Props) {
+  const blocks = [
+    { label: section.visionLabel, body: vision },
+    { label: section.missionLabel, body: mission },
+  ];
+
   return (
     <section id="philosophy">
       <div className="phi-wrap">
@@ -22,18 +21,16 @@ export default function Philosophy() {
           <Reveal className="phi-side">
             <span className="phi-eyebrow">
               <span className="phi-eyebrow-dot" aria-hidden="true" />
-              Philosophy
+              {section.eyebrow}
             </span>
-            <h2 className="phi-side-title">Our Values</h2>
-            <p className="phi-side-lead">
-              The principles that guide every decision across our four core sectors.
-            </p>
+            <h2 className="phi-side-title">{section.title}</h2>
+            <p className="phi-side-lead">{section.lead}</p>
           </Reveal>
 
           <div className="phi-rail">
             {blocks.map((b, i) => (
               <Reveal
-                key={b.label}
+                key={i}
                 as="article"
                 className="phi-block"
                 delay={(i + 1) as 1 | 2}
@@ -46,10 +43,10 @@ export default function Philosophy() {
 
             <Reveal as="article" className="phi-block phi-block--values" delay={3}>
               <span className="phi-block-marker" aria-hidden="true" />
-              <h3 className="phi-block-title">Values</h3>
+              <h3 className="phi-block-title">{section.valuesLabel}</h3>
               <ul className="phi-values-list">
                 {values.map((v, i) => (
-                  <li className="phi-value" key={v}>
+                  <li className="phi-value" key={`${i}-${v}`}>
                     <span className="phi-value-num">
                       {String(i + 1).padStart(2, "0")}
                     </span>

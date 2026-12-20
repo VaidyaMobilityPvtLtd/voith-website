@@ -1,12 +1,28 @@
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import PreviewPill from "@/components/PreviewPill";
+import type { SiteContent } from "@/lib/cms-types";
 
-export default function SiteShell({ children }: { children: React.ReactNode }) {
+export default function SiteShell({
+  site,
+  preview = false,
+  children,
+}: {
+  site: SiteContent;
+  /** Draft mode is on: show the "Preview mode · Exit" pill. */
+  preview?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <>
-      <Nav />
+      <Nav
+        nav={site.nav}
+        logo={site.navLogo}
+        industryDropdown={site.industryDropdown}
+      />
       <main>{children}</main>
-      <Footer />
+      <Footer site={site} />
+      {preview ? <PreviewPill /> : null}
     </>
   );
 }

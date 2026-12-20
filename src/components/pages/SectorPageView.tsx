@@ -1,23 +1,23 @@
 import Link from "next/link";
-import {
-  getSectorMarquee,
-  routes,
-  sectorOrder,
-  sectorPages,
-  sectorPlaceholderImages,
-  type SectorSlug,
-} from "@/data/content";
+import type { SectorPage } from "@/lib/cms-types";
+import { sectorMarquee } from "@/lib/content-helpers";
+import { routes } from "@/lib/routes";
 import CardMedia from "../CardMedia";
 import Reveal from "../Reveal";
 import SectorMarquee from "../SectorMarquee";
 
-type Props = { slug: SectorSlug };
+type Props = {
+  /** This sector. */
+  data: SectorPage;
+  /** Every sector (for the marquee and "Other VOITH sectors"). */
+  sectors: SectorPage[];
+};
 
-export default function SectorPageView({ slug }: Props) {
-  const data = sectorPages[slug];
-  const otherSectors = sectorOrder.filter((s) => s !== slug);
-  const fallbackImage = sectorPlaceholderImages[slug];
-  const marqueeItems = getSectorMarquee(slug);
+export default function SectorPageView({ data, sectors }: Props) {
+  const slug = data.slug;
+  const otherSectors = sectors.filter((s) => s.slug !== slug);
+  const fallbackImage = data.heroImage;
+  const marqueeItems = sectorMarquee(sectors, slug);
 
   return (
     <div className={`pg pg-sector pg-sector-${slug}`} style={{ "--sector-color": data.color } as React.CSSProperties}>
@@ -61,7 +61,7 @@ export default function SectorPageView({ slug }: Props) {
             <p className="sec-intro-body">{data.intro}</p>
             <ul className="sec-stat-grid" aria-label={`${data.label} highlights`}>
               {data.stats.map((s, i) => (
-                <li key={s.label} className="sec-stat-card">
+                <li key={`${i}-${s.label}`} className="sec-stat-card">
                   <span className="sec-stat-card-n" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -94,7 +94,7 @@ export default function SectorPageView({ slug }: Props) {
                     tabIndex={-1}
                     aria-hidden="true"
                     style={{
-                      backgroundImage: `url(${b.image ?? fallbackImage})`,
+                      backgroundImage: `url(${b.image || fallbackImage})`,
                     }}
                   />
                   <div className="sec-brand-copy">
@@ -126,7 +126,7 @@ export default function SectorPageView({ slug }: Props) {
           <div className="sec-highlight-grid">
             {data.highlights.map((h, i) => (
               <Reveal
-                key={h.title}
+                key={`${i}-${h.title}`}
                 delay={((i % 3) + 1) as 1 | 2 | 3}
                 className="sec-highlight-card"
               >
@@ -156,16 +156,15 @@ export default function SectorPageView({ slug }: Props) {
             Other VOITH sectors
           </Reveal>
           <div className="sec-other-grid">
-            {otherSectors.map((s, i) => {
-              const o = sectorPages[s];
+            {otherSectors.map((o, i) => {
               return (
                 <Reveal
-                  key={s}
+                  key={o.slug}
                   delay={((i % 3) + 1) as 1 | 2 | 3}
                   className="sec-other-reveal"
                 >
                   <Link
-                    href={`${routes.industries}/${s}`}
+                    href={`${routes.industries}/${o.slug}`}
                     className="sec-other-card"
                     style={{ "--sector-color": o.color } as React.CSSProperties}
                   >

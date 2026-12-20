@@ -1,25 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  companyFullName,
-  footerContact,
-  footerLinks,
-  footerSocial,
-  routes,
-} from "@/data/content";
-import Logo from "../../public/voithlogo-nav.png";
+import type { SiteContent } from "@/lib/cms-types";
+import { routes } from "@/lib/routes";
 
-export default function Footer() {
+export default function Footer({ site }: { site: SiteContent }) {
   const year = new Date().getFullYear();
+  const { footer } = site;
 
   return (
     <footer className="site-footer">
       <div className="foot-main">
         <div className="foot-col">
-          <h3 className="foot-heading">Links</h3>
+          <h3 className="foot-heading">{footer.linksHeading}</h3>
           <ul className="foot-list">
-            {footerLinks.map((item) => (
-              <li key={item.label}>
+            {footer.links.map((item) => (
+              <li key={`${item.label}-${item.href}`}>
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
@@ -27,10 +22,10 @@ export default function Footer() {
         </div>
 
         <div className="foot-col">
-          <h3 className="foot-heading">Follow us</h3>
+          <h3 className="foot-heading">{footer.socialHeading}</h3>
           <ul className="foot-list">
-            {footerSocial.map((item) => (
-              <li key={item.label}>
+            {site.social.map((item) => (
+              <li key={`${item.label}-${item.href}`}>
                 <a href={item.href} target="_blank" rel="noopener noreferrer">
                   {item.label}
                 </a>
@@ -40,13 +35,13 @@ export default function Footer() {
         </div>
 
         <div className="foot-col foot-col--contact">
-          <h3 className="foot-heading">General inquiries</h3>
-          <a className="foot-email" href={`mailto:${footerContact.email}`}>
-            {footerContact.email}
+          <h3 className="foot-heading">{footer.contactHeading}</h3>
+          <a className="foot-email" href={`mailto:${site.email}`}>
+            {site.email}
           </a>
           <address className="foot-address">
-            {footerContact.addressLines.map((line) => (
-              <span key={line}>{line}</span>
+            {site.addressLines.map((line, i) => (
+              <span key={`${i}-${line}`}>{line}</span>
             ))}
           </address>
         </div>
@@ -54,9 +49,11 @@ export default function Footer() {
         <div className="foot-brand">
           <div className="foot-brand-stack">
             <Link href={routes.home} className="foot-logo" aria-label="VOITH home">
-              <Image src={Logo} alt="VOITH" width={192} height={192} />
+              {site.navLogo ? (
+                <Image src={site.navLogo} alt="VOITH" width={192} height={192} />
+              ) : null}
             </Link>
-            <p className="foot-full-name">{companyFullName}</p>
+            <p className="foot-full-name">{site.companyFullName}</p>
           </div>
         </div>
       </div>
@@ -64,7 +61,7 @@ export default function Footer() {
       <hr className="foot-rule" />
 
       <p className="foot-copy">
-        © {year} {companyFullName}. All rights reserved.
+        © {year} {site.companyFullName}. {footer.rightsText}
       </p>
     </footer>
   );

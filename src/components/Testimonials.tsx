@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Reveal from "./Reveal";
-import { testimonials } from "@/data/content";
+import type { TestimonialsSection } from "@/lib/cms-types";
 
-export default function Testimonials() {
+export default function Testimonials({ section }: { section: TestimonialsSection }) {
+  const testimonials = section.items;
   const [active, setActive] = useState(0);
   const count = testimonials.length;
 
@@ -16,11 +17,14 @@ export default function Testimonials() {
   const prev = useCallback(() => goTo(active - 1), [active, goTo]);
 
   useEffect(() => {
+    if (count < 2) return;
     const id = window.setInterval(() => {
       setActive((i) => (i + 1) % count);
     }, 7000);
     return () => window.clearInterval(id);
   }, [count]);
+
+  if (count === 0) return null;
 
   return (
     <section id="impact">
@@ -28,9 +32,9 @@ export default function Testimonials() {
         <Reveal className="test-head">
           <span className="test-eyebrow">
             <span className="test-eyebrow-dot" aria-hidden="true" />
-            Voices
+            {section.eyebrow}
           </span>
-          <h2 className="test-title">What People Say</h2>
+          <h2 className="test-title">{section.title}</h2>
         </Reveal>
 
         <Reveal className="test-carousel" delay={2}>
@@ -42,7 +46,7 @@ export default function Testimonials() {
           >
             {testimonials.map((t, i) => (
               <article
-                key={t.author}
+                key={`${i}-${t.author}`}
                 className={`test-slide${i === active ? " is-active" : ""}`}
                 aria-hidden={i !== active}
               >
@@ -69,7 +73,7 @@ export default function Testimonials() {
             <div className="test-dots" role="tablist" aria-label="Testimonial selector">
               {testimonials.map((t, i) => (
                 <button
-                  key={t.author}
+                  key={`${i}-${t.author}`}
                   type="button"
                   role="tab"
                   aria-selected={i === active}

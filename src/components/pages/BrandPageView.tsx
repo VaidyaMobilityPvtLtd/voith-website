@@ -1,26 +1,18 @@
 import Link from "next/link";
-import {
-  routes,
-  sectorPages,
-  sectorPlaceholderImages,
-  type SectorSlug,
-} from "@/data/content";
+import type { ChildBrand, SectorBrand, SectorPage } from "@/lib/cms-types";
+import { routes } from "@/lib/routes";
 import BrandDetailSections from "./BrandDetailSections";
 import CardMedia from "../CardMedia";
 import Reveal from "../Reveal";
 
-type Props = { slug: SectorSlug; companySlug: string; brandSlug: string };
+type Props = { sector: SectorPage; company: SectorBrand; brand: ChildBrand };
 
-export default function BrandPageView({ slug, companySlug, brandSlug }: Props) {
-  const data = sectorPages[slug];
-  const company = data.brands.find((b) => b.slug === companySlug);
-  const brand = company?.children?.find((c) => c.slug === brandSlug);
-  if (!company || !brand) return null;
-
-  const siblings = (company.children ?? []).filter((c) => c.slug !== brandSlug);
+export default function BrandPageView({ sector: data, company, brand }: Props) {
+  const slug = data.slug;
+  const siblings = (company.children ?? []).filter((c) => c.slug !== brand.slug);
   const detail = brand.detail;
   const companyBase = `${routes.industries}/${slug}/${company.slug}`;
-  const fallbackImage = sectorPlaceholderImages[slug];
+  const fallbackImage = data.heroImage;
   const hasOverviewStats = Boolean(detail?.stats && detail.stats.length > 0);
 
   return (
@@ -32,7 +24,7 @@ export default function BrandPageView({ slug, companySlug, brandSlug }: Props) {
         <div
           className="brand-hero-bg"
           aria-hidden="true"
-          style={{ backgroundImage: `url(${brand.image ?? fallbackImage})` }}
+          style={{ backgroundImage: `url(${brand.image || fallbackImage})` }}
         />
         <div className="brand-hero-shade" aria-hidden="true" />
         <div className="pg-hero-content">
@@ -73,7 +65,7 @@ export default function BrandPageView({ slug, companySlug, brandSlug }: Props) {
                 aria-label={`${brand.name} at a glance`}
               >
                 {detail!.stats!.map((s, i) => (
-                  <li key={s.label} className="sec-stat-card">
+                  <li key={`${i}-${s.label}`} className="sec-stat-card">
                     <span className="sec-stat-card-n" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -87,7 +79,7 @@ export default function BrandPageView({ slug, companySlug, brandSlug }: Props) {
 
           <Reveal className="brand-feature" delay={1}>
             <CardMedia
-              image={brand.image ?? fallbackImage}
+              image={brand.image || fallbackImage}
               mark={brand.mark}
               name={brand.name}
               color={data.color}
@@ -156,7 +148,7 @@ export default function BrandPageView({ slug, companySlug, brandSlug }: Props) {
                     className="sec-other-card"
                   >
                     <CardMedia
-                      image={c.image ?? fallbackImage}
+                      image={c.image || fallbackImage}
                       logo={c.logo}
                       mark={c.mark}
                       name={c.name}

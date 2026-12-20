@@ -175,6 +175,8 @@ export const diversifiedSector: SectorPage = {
       slug: "philippines-consulate",
       mark: "PH",
       name: "Honorary Consulate General of the Philippines",
+      heroTitle: "Philippines Consulate General",
+      heroImagePosition: "center 58%",
       image: "/brands/philippines-consulate.png",
       role: "Diplomatic & trade services · Nepal",
       website: "https://voith.com.np/philcongen/index.php",

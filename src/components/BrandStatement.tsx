@@ -1,30 +1,33 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
-import { companyFullName } from "@/data/content";
-import logo from "../../public/voithlogo.png";
+import type { BrandStatementSection } from "@/lib/cms-types";
 
-export default function BrandStatement() {
+type Props = {
+  section: BrandStatementSection;
+  companyFullName: string;
+};
+
+export default function BrandStatement({ section, companyFullName }: Props) {
   return (
     <section id="brand-statement">
       <div className="bs-wrap">
         <Reveal className="bs-mark">
-          <Image
-            src={logo}
-            alt="VOITH emblem"
-            width={264}
-            height={264}
-            className="bs-mark-img"
-          />
+          {section.logo ? (
+            <Image
+              src={section.logo}
+              alt={section.logoAlt}
+              width={264}
+              height={264}
+              className="bs-mark-img"
+            />
+          ) : null}
         </Reveal>
         <Reveal className="bs-name" delay={1}>
           <p className="bs-full-name">{companyFullName}</p>
         </Reveal>
         <Reveal className="bs-copy" delay={2}>
           <p>
-            <span className="bs-accent">We</span> believe remarkable futures are created when
-            people, ideas, and industries move forward together. Through collaboration and shared
-            purpose, we empower our group of companies to achieve sustainable growth and national
-            impact.
+            <span className="bs-accent">{section.accent}</span> {section.body}
           </p>
         </Reveal>
       </div>

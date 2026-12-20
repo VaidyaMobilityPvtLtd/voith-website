@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "voith-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    { "name": "voith-api", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--prefix", "server"], "port": 4100 },
+    { "name": "voith-admin", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--prefix", "admin"], "port": 5180 }
+  ]
+}

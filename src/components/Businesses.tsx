@@ -1,40 +1,31 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
-import { businesses, industryDropdown, routes } from "@/data/content";
+import type { BusinessesSection } from "@/lib/cms-types";
+import { routes } from "@/lib/routes";
 
-const slugByCategory = industryDropdown.reduce<Record<string, string>>(
-  (acc, item) => {
-    acc[item.label] = item.slug;
-    return acc;
-  },
-  {},
-);
-
-export default function Businesses() {
+export default function Businesses({ section }: { section: BusinessesSection }) {
   return (
     <section id="businesses">
       <div className="biz-wrap">
         <Reveal className="biz-head">
           <span className="biz-eyebrow">
             <span className="biz-eyebrow-dot" aria-hidden="true" />
-            Sectors
+            {section.eyebrow}
           </span>
-          <h2 className="biz-title">Our Businesses</h2>
-          <p className="biz-lead">
-            Four pillars driving Nepal&apos;s growth, mobility, construction, hospitality,
-            and diversified industry.
-          </p>
+          <h2 className="biz-title">{section.title}</h2>
+          <p className="biz-lead">{section.lead}</p>
         </Reveal>
 
         <div className="biz-grid">
-          {businesses.map((b, i) => {
-            const slug = slugByCategory[b.category];
-            const href = slug ? `${routes.industries}/${slug}` : routes.industries;
+          {section.items.map((b, i) => {
+            const href = b.sectorSlug
+              ? `${routes.industries}/${b.sectorSlug}`
+              : routes.industries;
             return (
               <Reveal
-                key={b.category}
+                key={`${i}-${b.category}`}
                 className="biz-card"
-                delay={(i + 1) as 1 | 2 | 3 | 4}
+                delay={((i % 4) + 1) as 1 | 2 | 3 | 4}
               >
                 <div
                   className="biz-card-media"
@@ -45,7 +36,7 @@ export default function Businesses() {
                   <h3 className="biz-card-title">{b.category}</h3>
                   <p className="biz-card-sub">{b.sub}</p>
                   <Link href={href} className="biz-card-link">
-                    Learn more <span aria-hidden="true">→</span>
+                    {section.linkLabel} <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </Reveal>

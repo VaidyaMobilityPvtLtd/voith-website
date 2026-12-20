@@ -1,10 +1,19 @@
-// Why Choose Us content
-// Part of the VOITH site content. Edit freely, re-exported via data/content.ts.
+// Why Choose Us page content (/why-choose-us)
+// Part of the VOITH site content (CMS fallback). Edit freely; assembled into
+// the content bundle by src/lib/cms-fallback.ts. Relative imports only.
 
-export type WhyReason = {
-  stat: string;
-  title: string;
-  description: string;
+import type { WhyReason } from "../lib/cms-types";
+
+export type { WhyReason };
+
+/** Literal text on the /why-choose-us page (hero lives in shared.ts). */
+export const whyPage = {
+  metaTitle: "Why Choose Us · VOITH",
+  eyebrow: "Our promise",
+  title: "Six reasons Nepal trusts VOITH",
+  lead: "Customers, partners, and communities have relied on VOITH since 1964. Here is what stands behind that trust.",
+  ctaLabel: "Talk to our team",
+  ctaHref: "/contact",
 };
 
 export const whyReasons: WhyReason[] = [
@@ -48,5 +57,3 @@ export const whyReasons: WhyReason[] = [
 
 export const whyChooseUsClosing =
   "Serving · Caring · Growing Together. The same maxim that guided a single Toyota dealership in 1964 now shapes every business VOITH operates.";
-
-/* ── Legal page ── */

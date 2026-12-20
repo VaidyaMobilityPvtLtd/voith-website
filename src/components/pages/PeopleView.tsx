@@ -2,11 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import type { FamilyStat, FamilyTeam, PersonCard } from "@/data/content";
+import type { FamilyStat, FamilyTeam, PersonCard } from "@/lib/cms-types";
 import type { Employee } from "@/lib/employee-shared";
 import { employeeCompanyOrder } from "@/lib/employee-shared";
 
 type Props = {
+  founderEyebrow: string;
+  managementHeading: string;
+  familyHeading: string;
+  /** Lead paragraph above the fallback family stats/teams. */
+  familyLead: string;
   founder: PersonCard;
   management: PersonCard[];
   voithFamily: FamilyTeam[];
@@ -19,6 +24,10 @@ type Props = {
  * then the whole VOITH family behind its company and department filters.
  */
 export default function PeopleView({
+  founderEyebrow,
+  managementHeading,
+  familyHeading,
+  familyLead,
   founder,
   management,
   voithFamily,
@@ -43,21 +52,22 @@ export default function PeopleView({
 
   return (
     <>
-      <FounderFeature person={founder} />
+      <FounderFeature person={founder} eyebrow={founderEyebrow} />
 
       <section className="people-section">
-        <h2 className="people-section-title">Management</h2>
+        <h2 className="people-section-title">{managementHeading}</h2>
         <PeopleGrid people={management} onOpen={setOpenPerson} />
       </section>
 
       <section className="people-section people-section--family">
         {employees.length > 0 ? (
-          <FamilyDirectory employees={employees} />
+          <FamilyDirectory employees={employees} heading={familyHeading} />
         ) : (
           <>
-            <h2 className="people-section-title">VOITH Family</h2>
+            <h2 className="people-section-title">{familyHeading}</h2>
             <FamilyView
               teams={voithFamily}
+              lead={familyLead}
               stats={voithFamilyStats}
               onOpen={setOpenPerson}
             />
@@ -73,10 +83,16 @@ export default function PeopleView({
 }
 
 /** The founder, given his own full-width block above the management grid. */
-function FounderFeature({ person }: { person: PersonCard }) {
+function FounderFeature({
+  person,
+  eyebrow,
+}: {
+  person: PersonCard;
+  eyebrow: string;
+}) {
   return (
     <section className="people-founder" aria-labelledby="people-founder-name">
-      <p className="people-eyebrow">The Founder</p>
+      <p className="people-eyebrow">{eyebrow}</p>
       <article className="people-founder-card">
         <div
           className={`people-founder-photo${person.image ? " has-img" : ""}`}
@@ -123,8 +139,8 @@ function PeopleGrid({
 }) {
   return (
     <div className="people-grid">
-      {people.map((p) => (
-        <PersonCardView key={p.name} person={p} onOpen={onOpen} />
+      {people.map((p, i) => (
+        <PersonCardView key={`${i}-${p.name}`} person={p} onOpen={onOpen} />
       ))}
     </div>
   );
@@ -244,23 +260,22 @@ function PersonModal({
 
 function FamilyView({
   teams,
+  lead,
   stats,
   onOpen,
 }: {
   teams: FamilyTeam[];
+  lead: string;
   stats: FamilyStat[];
   onOpen: (p: PersonCard) => void;
 }) {
   return (
     <div className="family-view">
-      <p className="family-lead">
-        From the showroom floor to the cement plant, from the Ather Grid to the
-        wellness deck: the people who carry the VOITH name across Nepal.
-      </p>
+      <p className="family-lead">{lead}</p>
 
       <div className="family-stats">
-        {stats.map((s) => (
-          <div className="family-stat" key={s.label}>
+        {stats.map((s, si) => (
+          <div className="family-stat" key={`${si}-${s.label}`}>
             <span className="family-stat-v">{s.value}</span>
             <span className="family-stat-l">{s.label}</span>
           </div>
@@ -268,8 +283,8 @@ function FamilyView({
       </div>
 
       <div className="family-blocks">
-        {teams.map((team) => (
-          <section className="family-block" key={team.unit}>
+        {teams.map((team, ti) => (
+          <section className="family-block" key={`${ti}-${team.unit}`}>
             <header className="family-block-header">
               <span className="family-block-tag">{team.business}</span>
               <h3>{team.unit}</h3>
@@ -319,7 +334,13 @@ function EmpPhoto({ src, name }: { src: string; name: string }) {
 }
 
 /** Live employee directory, filter by company, then departments (Toyota style). */
-function FamilyDirectory({ employees }: { employees: Employee[] }) {
+function FamilyDirectory({
+  employees,
+  heading,
+}: {
+  employees: Employee[];
+  heading: string;
+}) {
   const [company, setCompany] = useState<string>("all");
   const [openDepts, setOpenDepts] = useState<Set<string>>(new Set());
 
@@ -371,7 +392,7 @@ function FamilyDirectory({ employees }: { employees: Employee[] }) {
 
   return (
     <div className="family-view">
-      <h2 className="people-section-title">VOITH Family</h2>
+      <h2 className="people-section-title">{heading}</h2>
 
       <div
         className="emp-company-filter"

@@ -88,6 +88,7 @@ export const hospitalitySector: SectorPage = {
       slug: "himalayan-sasvata",
       mark: "HS",
       name: "Himalayan Sasvata",
+      heroImagePosition: "center 45%",
       role: "Your First Everest Home · Phakding, Everest Region",
       status: "Coming Soon",
       image: "/brands/himalayan-sasvata-hero.png",

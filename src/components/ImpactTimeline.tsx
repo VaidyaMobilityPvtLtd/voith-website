@@ -1,14 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { storyMilestones } from "@/data/content";
+import type { ImpactPageContent } from "@/lib/cms-types";
 
 const SCROLL_PER_STEP_VH = 14;
 
 const cleanTopic = (s: string) => s.replace(/[\s:.,]+$/, "");
 
-export default function ImpactTimeline() {
-  const items = storyMilestones;
+export default function ImpactTimeline({
+  timeline,
+}: {
+  timeline: ImpactPageContent["timeline"];
+}) {
+  const items = timeline.items;
   const last = items.length - 1;
 
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -210,14 +214,12 @@ export default function ImpactTimeline() {
       style={sectionHeight ? { height: sectionHeight } : undefined}
     >
       <header ref={headRef} className="imp-tl-head">
-        <p className="imp-tl-kicker">Six decades of impact</p>
+        <p className="imp-tl-kicker">{timeline.kicker}</p>
         <h2 id="imp-tl-heading" className="imp-tl-title">
-          Moments that <span className="imp-tl-title-accent">shaped Nepal</span>
+          {timeline.title}{" "}
+          <span className="imp-tl-title-accent">{timeline.titleAccent}</span>
         </h2>
-        <p className="imp-tl-intro">
-          From the first Toyota on Kathmandu&rsquo;s roads to the journey to Kailash &mdash;
-          scroll, drag or use the arrows to travel through the milestones that built our story.
-        </p>
+        <p className="imp-tl-intro">{timeline.intro}</p>
       </header>
 
       <div className="imp-tl-pin">

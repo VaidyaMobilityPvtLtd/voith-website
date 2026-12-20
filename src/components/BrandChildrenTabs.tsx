@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { ChildBrand } from "@/data/content";
+import type { ChildBrand } from "@/lib/cms-types";
 import CardMedia from "./CardMedia";
 
 type Props = {
@@ -82,7 +82,7 @@ export default function BrandChildrenTabs({
             className="brand-child-card"
           >
             <CardMedia
-              image={c.image ?? fallbackImage}
+              image={c.image || fallbackImage}
               logo={c.logo}
               mark={c.mark}
               name={c.name}

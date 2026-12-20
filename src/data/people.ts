@@ -1,5 +1,20 @@
-// People page content: family, board, VOITH family teams
-// Part of the VOITH site content. Edit freely - re-exported via data/content.ts.
+// People page content: founder, management, VOITH family teams
+// Part of the VOITH site content (CMS fallback). Edit freely; assembled into
+// the content bundle by src/lib/cms-fallback.ts. Relative imports only.
+
+import type { FamilyStat, FamilyTeam, PersonCard } from "../lib/cms-types";
+
+export type { FamilyStat, FamilyTeam, PersonCard };
+
+/** Literal text on the /people page (hero lives in shared.ts). */
+export const peoplePage = {
+  metaTitle: "People · VOITH",
+  founderEyebrow: "The Founder",
+  managementHeading: "Management",
+  familyHeading: "VOITH Family",
+  familyLead:
+    "From the showroom floor to the cement plant, from the Ather Grid to the wellness deck: the people who carry the VOITH name across Nepal.",
+};
 
 export type FamilyMember = {
   initials: string;
@@ -36,25 +51,6 @@ export const family: FamilyMember[] = [
     bio: "Driving Nepal's EV transition as CEO of Vaidya Energy, sole authorised Ather Energy distributor. Ather won Best Stall at NADA 2024. Finalising new EV partnerships and expanding the two-wheeler portfolio. Honorary Consul General of the Philippines in Nepal.",
   },
 ];
-
-export type PersonCard = {
-  initials: string;
-  name: string;
-  /** Omitted for people shown by name and photo alone. */
-  role?: string;
-  badge?: string;
-  image?: string;
-  bio?: string;
-};
-
-export type FamilyTeam = {
-  business: string;
-  unit: string;
-  description: string;
-  members: PersonCard[];
-};
-
-export type FamilyStat = { value: string; label: string };
 
 /**
  * The group's founder, featured on his own at the top of the people page,

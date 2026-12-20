@@ -143,6 +143,7 @@ export const constructionSector: SectorPage = {
       slug: "uheem",
       mark: "UHEEM",
       name: "Construction & Heavy Equipment and Earth Movers",
+      heroTitle: "UHEEM",
       role: "XCMG · Sole distributor · Est. 2018",
       image: "/brands/uheem.png",
       description:

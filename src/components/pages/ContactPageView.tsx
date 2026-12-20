@@ -1,42 +1,28 @@
-import {
-  contactDirect,
-  footerContact,
-  footerSocial,
-  pageMeta,
-} from "@/data/content";
+import type { ContactPageContent, SiteContent } from "@/lib/cms-types";
 import ContactForm from "./ContactForm";
 import PageShell from "./PageShell";
 
-const meta = pageMeta.contact;
+type Props = { page: ContactPageContent; site: SiteContent };
 
-export default function ContactPageView() {
+export default function ContactPageView({ page, site }: Props) {
+  const { channels, form, map } = page;
+
   return (
-    <PageShell
-      theme="contact"
-      eyebrow={meta.eyebrow}
-      title={meta.title}
-      description={meta.description}
-      stat={meta.stat}
-      statLabel={meta.statLabel}
-      heroImage={meta.heroImage}
-    >
+    <PageShell theme="contact" hero={page.hero} foundedYear={site.foundedYear}>
       <section className="contact-channels">
         <header className="contact-section-head">
-          <p className="contact-eyebrow">Direct channels</p>
-          <h2 className="pg-section-title">Talk to the right team</h2>
-          <p className="contact-lead">
-            One point of contact for the whole group. Reach the desk closest
-            to what you need, or call reception and we'll route you.
-          </p>
+          <p className="contact-eyebrow">{channels.eyebrow}</p>
+          <h2 className="pg-section-title">{channels.title}</h2>
+          <p className="contact-lead">{channels.lead}</p>
         </header>
 
         <article className="contact-desk">
           <div className="contact-desk-body">
             <div className="contact-desk-block">
-              <p className="contact-desk-label">Email</p>
+              <p className="contact-desk-label">{channels.emailLabel}</p>
               <ul className="contact-desk-list">
-                {contactDirect.emails.map((e) => (
-                  <li key={e.address}>
+                {channels.emails.map((e, i) => (
+                  <li key={`${i}-${e.address}`}>
                     <span className="contact-desk-key">{e.label}</span>
                     <a
                       href={`mailto:${e.address}`}
@@ -50,11 +36,11 @@ export default function ContactPageView() {
             </div>
 
             <div className="contact-desk-block">
-              <p className="contact-desk-label">Reception</p>
+              <p className="contact-desk-label">{channels.phoneLabel}</p>
               <ul className="contact-desk-list">
-                {contactDirect.phones.map((ph) => (
-                  <li key={ph.number}>
-                    {contactDirect.phones.length > 1 ? (
+                {channels.phones.map((ph, i) => (
+                  <li key={`${i}-${ph.number}`}>
+                    {channels.phones.length > 1 ? (
                       <span className="contact-desk-key">{ph.label}</span>
                     ) : null}
                     <a
@@ -68,10 +54,10 @@ export default function ContactPageView() {
               </ul>
               <p className="contact-desk-hours">
                 <span className="contact-desk-hours-days">
-                  {contactDirect.hoursDays}
+                  {channels.hoursDays}
                 </span>
                 <span className="contact-desk-hours-time">
-                  {contactDirect.hoursTime}
+                  {channels.hoursTime}
                 </span>
               </p>
             </div>
@@ -83,32 +69,25 @@ export default function ContactPageView() {
         <div className="contact-form-shell">
           <aside className="contact-form-intro">
             <p className="contact-eyebrow contact-eyebrow--light">
-              Send a message
+              {form.eyebrow}
             </p>
-            <h2 className="contact-form-heading">Write to us directly</h2>
-            <p className="contact-form-sub">
-              Share a short note and we'll get back to you within one business
-              day. For urgent matters please call the team listed above.
-            </p>
+            <h2 className="contact-form-heading">{form.title}</h2>
+            <p className="contact-form-sub">{form.lead}</p>
             <ul className="contact-quick">
               <li>
-                <span>Email</span>
-                <a href={`mailto:${footerContact.email}`}>
-                  {footerContact.email}
-                </a>
+                <span>{form.emailLabel}</span>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
               <li>
-                <span>Hours</span>
-                <span className="contact-quick-val">
-                  Sun – Fri · 9 am – 6 pm NPT
-                </span>
+                <span>{form.hoursLabel}</span>
+                <span className="contact-quick-val">{form.hours}</span>
               </li>
               <li>
-                <span>Follow</span>
+                <span>{form.followLabel}</span>
                 <div className="contact-social">
-                  {footerSocial.map((s) => (
+                  {site.social.map((s, i) => (
                     <a
-                      key={s.label}
+                      key={`${i}-${s.label}`}
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -120,25 +99,33 @@ export default function ContactPageView() {
               </li>
             </ul>
           </aside>
-          <ContactForm destinationEmail={footerContact.email} />
+          <ContactForm
+            destinationEmail={site.email}
+            title={form.formTitle}
+            subtitle={form.formSubtitle}
+            submitLabel={form.submitLabel}
+            note={form.note}
+          />
         </div>
       </section>
 
       <section className="contact-map">
         <header className="contact-section-head">
-          <p className="contact-eyebrow">Visit us</p>
-          <h2 className="pg-section-title">Where to find VOITH</h2>
+          <p className="contact-eyebrow">{map.eyebrow}</p>
+          <h2 className="pg-section-title">{map.title}</h2>
         </header>
-        <div className="contact-map-frame">
-          <iframe
-            className="contact-map-embed"
-            title="VOITH Complex, Dhumbarahi, Kathmandu"
-            src="https://www.google.com/maps?q=VOITH%20Complex%2C%20Dhumbarahi%2C%20Kathmandu%2C%20Nepal&z=15&output=embed"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        </div>
+        {map.embedUrl ? (
+          <div className="contact-map-frame">
+            <iframe
+              className="contact-map-embed"
+              title={map.embedTitle}
+              src={map.embedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        ) : null}
       </section>
     </PageShell>
   );

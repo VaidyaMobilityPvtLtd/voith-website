@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import NepalDialog from "./NepalDialog";
+import NepalDialog, { type FootprintBrand } from "./NepalDialog";
 
 type TopoLike = {
   objects: { countries: unknown };
@@ -54,7 +54,12 @@ function loadScript(src: string): Promise<void> {
   });
 }
 
-export default function WorldMap() {
+/** Not rendered anywhere (legacy). Pass the footprint rows to show in the dialog. */
+export default function WorldMap({
+  footprintBrands = [],
+}: {
+  footprintBrands?: FootprintBrand[];
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const hotspotRef = useRef<{ x: number; y: number } | null>(null);
   const [hovering, setHovering] = useState(false);
@@ -213,7 +218,11 @@ export default function WorldMap() {
         <span className="wm-nepal-dot" aria-hidden="true" />
         Explore VOITH in Nepal
       </button>
-      <NepalDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />
+      <NepalDialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        footprintBrands={footprintBrands}
+      />
     </div>
   );
 }

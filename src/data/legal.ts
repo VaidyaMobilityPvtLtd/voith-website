@@ -1,10 +1,14 @@
-// Legal / privacy page content
-// Part of the VOITH site content. Edit freely, re-exported via data/content.ts.
+// Legal / privacy page content (/legal)
+// Part of the VOITH site content (CMS fallback). Edit freely; assembled into
+// the content bundle by src/lib/cms-fallback.ts. Relative imports only.
 
-export type LegalSection = {
-  id: string;
-  title: string;
-  paragraphs: string[];
+import type { LegalSection } from "../lib/cms-types";
+
+export type { LegalSection };
+
+/** Literal text on the /legal page (hero lives in shared.ts). */
+export const legalPage = {
+  metaTitle: "Legal · VOITH",
 };
 
 export const legalUpdated = "Last updated: 1 January 2026";

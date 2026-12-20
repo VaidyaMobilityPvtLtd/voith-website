@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
-import { companyFullName } from "@/data/content";
+import { getContent } from "@/lib/cms";
 import "./globals.css";
 
 const ibmPlex = IBM_Plex_Sans({
@@ -11,11 +11,13 @@ const ibmPlex = IBM_Plex_Sans({
   variable: "--font-ibm-plex",
 });
 
-export const metadata: Metadata = {
-  title: `VOITH · ${companyFullName}`,
-  description:
-    "From Toyota to Ather Energy to cement, VOITH has been pioneering Nepal's industrial and economic growth for over six decades.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getContent();
+  return {
+    title: site.metaTitle,
+    description: site.metaDescription,
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CompanyPageView from "@/components/pages/CompanyPageView";
+import { getContent } from "@/lib/cms";
 import {
   allCompanyParams,
-  getSectorBrand,
-  sectorOrder,
-  type SectorSlug,
-} from "@/data/content";
+  findCompany,
+  findSector,
+} from "@/lib/content-helpers";
 
 type Params = { slug: string; company: string };
 
-export function generateStaticParams(): Array<{ slug: SectorSlug; company: string }> {
-  return allCompanyParams();
+export async function generateStaticParams(): Promise<Params[]> {
+  const { sectors } = await getContent();
+  return allCompanyParams(sectors);
 }
 
 export async function generateMetadata({
@@ -20,7 +21,8 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug, company } = await params;
-  const data = getSectorBrand(slug as SectorSlug, company);
+  const { sectors } = await getContent();
+  const data = findCompany(sectors, slug, company);
   if (!data) return { title: "Industries · VOITH" };
   return {
     title: `${data.name} · VOITH`,
@@ -34,7 +36,9 @@ export default async function CompanyPage({
   params: Promise<Params>;
 }) {
   const { slug, company } = await params;
-  if (!sectorOrder.includes(slug as SectorSlug)) notFound();
-  if (!getSectorBrand(slug as SectorSlug, company)) notFound();
-  return <CompanyPageView slug={slug as SectorSlug} companySlug={company} />;
+  const { sectors } = await getContent();
+  const sector = findSector(sectors, slug);
+  const data = findCompany(sectors, slug, company);
+  if (!sector || !data) notFound();
+  return <CompanyPageView sector={sector} company={data} />;
 }

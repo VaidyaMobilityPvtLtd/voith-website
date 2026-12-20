@@ -1,34 +1,24 @@
-import {
-  founder,
-  management,
-  pageMeta,
-  voithFamily,
-  voithFamilyStats,
-} from "@/data/content";
+import type { PeoplePageContent } from "@/lib/cms-types";
 import { getEmployees } from "@/lib/employees";
 import PageShell from "./PageShell";
 import PeopleView from "./PeopleView";
 
-const meta = pageMeta.people;
+type Props = { page: PeoplePageContent; foundedYear: number };
 
-export default async function PeoplePageView() {
+export default async function PeoplePageView({ page, foundedYear }: Props) {
   const employees = await getEmployees();
 
   return (
-    <PageShell
-      theme="people"
-      eyebrow={meta.eyebrow}
-      title={meta.title}
-      description={meta.description}
-      stat={meta.stat}
-      statLabel={meta.statLabel}
-      heroImage={meta.heroImage}
-    >
+    <PageShell theme="people" hero={page.hero} foundedYear={foundedYear}>
       <PeopleView
-        founder={founder}
-        management={management}
-        voithFamily={voithFamily}
-        voithFamilyStats={voithFamilyStats}
+        founderEyebrow={page.founderEyebrow}
+        founder={page.founder}
+        managementHeading={page.managementHeading}
+        management={page.management}
+        familyHeading={page.familyHeading}
+        familyLead={page.familyLead}
+        voithFamily={page.familyTeams}
+        voithFamilyStats={page.familyStats}
         employees={employees}
       />
     </PageShell>

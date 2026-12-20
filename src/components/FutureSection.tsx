@@ -1,17 +1,21 @@
 import Reveal from "./Reveal";
-import { futureItems } from "@/data/content";
+import type { FutureItem, FutureSection as FutureSectionContent } from "@/lib/cms-types";
 
-export default function FutureSection() {
+type Props = { section: FutureSectionContent; items: FutureItem[] };
+
+export default function FutureSection({ section, items }: Props) {
   return (
     <section id="future">
       <Reveal className="sh inv">
-        <span className="sn">Future</span>
-        <h2>Future Endeavours</h2>
+        <span className="sn">{section.eyebrow}</span>
+        <h2>{section.title}</h2>
       </Reveal>
       <Reveal className="fut-grid">
-        {futureItems.map((f) => (
-          <div className="fut-c" key={f.title}>
-            <div className="fut-pill">{f.pill}</div>
+        {items.map((f, i) => (
+          <div className="fut-c" key={`${i}-${f.title}`}>
+            <div className="fut-pill">
+              {[f.category, f.status].filter(Boolean).join(", ")}
+            </div>
             <h3>{f.title}</h3>
             <p>{f.description}</p>
           </div>

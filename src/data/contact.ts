@@ -1,18 +1,18 @@
-// Contact page content: the group contact desk, offices, topics
-// Part of the VOITH site content. Edit freely, re-exported via data/content.ts.
+// Contact page content: the group contact desk, form panel, map, offices
+// Part of the VOITH site content (CMS fallback). Edit freely; assembled into
+// the content bundle by src/lib/cms-fallback.ts. Relative imports only.
 
-export type ContactEmail = {
-  label: string;
-  address: string;
-};
+import type { ContactEmail, ContactPhone } from "../lib/cms-types";
 
-export type ContactPhone = {
-  label: string;
-  number: string;
-};
+export type { ContactEmail, ContactPhone };
 
 /** Single group-wide contact desk shown on the contact page. */
 export const contactDirect = {
+  eyebrow: "Direct channels",
+  title: "Talk to the right team",
+  lead: "One point of contact for the whole group. Reach the desk closest to what you need, or call reception and we'll route you.",
+  emailLabel: "Email",
+  phoneLabel: "Reception",
   emails: [
     { label: "General inquiries", address: "info@voith.com.np" },
     { label: "Toyota Nepal (UTS)", address: "uts@voith.com.np" },
@@ -22,6 +22,34 @@ export const contactDirect = {
   /** Reception hours, rendered on two lines: days above, times below. */
   hoursDays: "Sun – Fri",
   hoursTime: "9 am – 6 pm NPT",
+};
+
+/** "Send a message" panel and the form beside it. */
+export const contactFormPanel = {
+  eyebrow: "Send a message",
+  title: "Write to us directly",
+  lead: "Share a short note and we'll get back to you within one business day. For urgent matters please call the team listed above.",
+  emailLabel: "Email",
+  hoursLabel: "Hours",
+  hours: "Sun – Fri · 9 am – 6 pm NPT",
+  followLabel: "Follow",
+  formTitle: "Send Message",
+  formSubtitle:
+    "Please fill out the form below with your details and message to contact with us.",
+  submitLabel: "Send Message",
+  note: "Prefer email? Write to us at",
+};
+
+export const contactMap = {
+  eyebrow: "Visit us",
+  title: "Where to find VOITH",
+  embedUrl:
+    "https://www.google.com/maps?q=VOITH%20Complex%2C%20Dhumbarahi%2C%20Kathmandu%2C%20Nepal&z=15&output=embed",
+  embedTitle: "VOITH Complex, Dhumbarahi, Kathmandu",
+};
+
+export const contactPage = {
+  metaTitle: "Contact · VOITH",
 };
 
 export type ContactOffice = {
@@ -74,5 +102,3 @@ export const contactTopics = [
   "Partnerships / press",
   "Careers",
 ] as const;
-
-/* ── Why Choose Us page ── */

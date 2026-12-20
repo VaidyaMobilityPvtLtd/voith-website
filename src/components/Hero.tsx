@@ -1,13 +1,13 @@
 import Link from "next/link";
+import { Fragment } from "react";
+import type { HeroSection, SectorPage } from "@/lib/cms-types";
 import {
-  getAllSectorMarquee,
-  getYearsSinceFounding,
+  allSectorMarquee,
   heroGroups,
-  routes,
+  lines,
+  yearsSince,
   type SectorMarqueeItem,
-} from "@/data/content";
-
-const marqueeItems = getAllSectorMarquee();
+} from "@/lib/content-helpers";
 
 function MarqueeLane({
   items,
@@ -54,41 +54,51 @@ function MarqueeLane({
   );
 }
 
-export default function Hero() {
+type Props = {
+  hero: HeroSection;
+  /** Companies (panel list) and brand logos (marquee) are derived from these. */
+  sectors: SectorPage[];
+  foundedYear: number;
+};
+
+export default function Hero({ hero, sectors, foundedYear }: Props) {
+  const groups = heroGroups(sectors);
+  const marqueeItems = allSectorMarquee(sectors);
+  const statLines = lines(hero.statLabel);
+
   return (
     <section id="hero">
       <div className="hero-main">
         <div className="hl">
-          <div className="hl-eyebrow">Nepal&apos;s Leading Business Group</div>
+          <div className="hl-eyebrow">{hero.eyebrow}</div>
           <h1>
-            <span className="hl-accent">VOITH</span> Builds Nepal&apos;s Industries Across Four
-            Sectors
+            <span className="hl-accent">{hero.titleAccent}</span> {hero.title}
           </h1>
-          <div className="hl-badge">★&nbsp;Founded 1964</div>
-          <p>
-            From Toyota to Ather Energy to cement production, VOITH has been
-            pioneering Nepal&apos;s industrial and economic growth for over six decades.
-          </p>
-          <Link href={routes.industries} className="btn-red">
-            Explore Our Group &nbsp;→
+          <div className="hl-badge">★&nbsp;{hero.badgeLabel}</div>
+          <p>{hero.lead}</p>
+          <Link href={hero.ctaHref || "/"} className="btn-red">
+            {hero.ctaLabel} &nbsp;→
           </Link>
         </div>
         <div className="hr-panel">
           <div className="hr-stat">
             <div className="hr-big">
-              {getYearsSinceFounding()}
+              {yearsSince(foundedYear)}
               <span>+</span>
             </div>
             <div className="hr-sub">
-              Years pioneering Nepal&apos;s economy
-              <br />
-              across four industries
+              {statLines.map((line, i) => (
+                <Fragment key={i}>
+                  {i > 0 ? <br /> : null}
+                  {line}
+                </Fragment>
+              ))}
             </div>
           </div>
           <div className="hr-scroll">
             <div className="hr-items">
-              <div className="hr-items-head">Our Companies</div>
-              {heroGroups.map((group) => (
+              <div className="hr-items-head">{hero.panelHeading}</div>
+              {groups.map((group) => (
                 <div className="hr-group" key={group.slug}>
                   <div className="hr-group-head">
                     <span>{group.label}</span>
@@ -110,11 +120,11 @@ export default function Hero() {
               ))}
             </div>
           </div>
-          <Link href={routes.contact} className="hr-contact">
+          <Link href={hero.contactHref || "/"} className="hr-contact">
             <div className="hr-contact-icon">✉</div>
             <div className="hr-contact-text">
-              <strong>Contact VOITH</strong>
-              <span>Explore partnership &amp; investment</span>
+              <strong>{hero.contactTitle}</strong>
+              <span>{hero.contactSub}</span>
             </div>
           </Link>
         </div>
@@ -123,7 +133,7 @@ export default function Hero() {
         <div className="hero-marquee" role="region" aria-label="Featured VOITH brands">
           <div className="hero-marquee-label">
             <span className="hero-marquee-label-dot" aria-hidden="true" />
-            <span>Featured In</span>
+            <span>{hero.marqueeLabel}</span>
           </div>
           <div className="hero-marquee-viewport">
             <div className="hero-marquee-track">
