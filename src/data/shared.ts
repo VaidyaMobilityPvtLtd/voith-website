@@ -115,10 +115,11 @@ export const globalFeatures = [
   },
 ] as const;
 
-/** Same destinations as the main nav, plus Contact. */
+/** Same destinations as the main nav, plus Contact and the careers page. */
 export const footerLinks: NavLink[] = [
   ...navLinks,
   { label: "Contact", href: routes.contact },
+  { label: "Career", href: "https://voith.com.np/cv.php" },
 ];
 
 export type FooterColumn = { heading: string; links: NavLink[] };
